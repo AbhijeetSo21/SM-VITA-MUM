@@ -1,0 +1,63 @@
+create table emp(
+id INT,
+name STRING,
+salary INT)
+ROW FORMAT DELIMITED FIELDS TERMINATED BY ',';
+
+LOAD DATA LOCAL INPATH ‘/input’ INTO TABLE emp;
+
+create table dept(
+id INT,
+dept_name STRING)
+ROW FORMAT DELIMITED FIELDS TERMINATED BY ',';
+Loading the data to table ‘dept’:
+
+LOAD DATA LOCAL INPATH ‘/inp’ INTO TABLE dept;
+
+Normal join
+
+
+set hive.auto.convert.join=false;
+
+select emp.id,name,salary,dept_name from dept JOIN emp ON (dept.id = emp.id);
+
+set hive.auto.convert.join=true;
+
+
+Perform same join again
+
+SMB JOIN
+
+hive> set hive.enforce.bucketing=true;
+hive> set hive.enforce.sorting=true;
+	
+create table buck_emp(
+    id int,
+    name string,
+    salary int)
+CLUSTERED BY (id)
+SORTED BY (id)
+INTO 4 BUCKETS;
+We need to use regular INSERT statement to insert into bucketed table.
+INSERT OVERWRITE TABLE buck_emp select * from emp;
+
+create table buck_dept(
+id int,
+dept_name string)
+CLUSTERED BY (id)
+SORTED BY (id)
+INTO 4 BUCKETS;
+ INSERT OVERWRITE TABLE buck_dept select * from dept;
+ 
+ hive>set hive.enforce.sortmergebucketmapjoin=false;
+hive>set hive.auto.convert.sortmerge.join=true;
+hive>set hive.optimize.bucketmapjoin = true;
+hive>set hive.optimize.bucketmapjoin.sortedmerge = true;
+hive>set hive.auto.convert.join=false;  // if we do not do this, automatically Map-Side Join will happen
+SELECT u.name,u.salary FROM buck_dept d  INNER JOIN buck_emp u ON d.id = u.id;
+
+
+
+
+
+

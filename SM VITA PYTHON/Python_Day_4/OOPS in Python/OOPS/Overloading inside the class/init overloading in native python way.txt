@@ -1,0 +1,17 @@
+"""
+Why this is preferred
+No external dependency (e.g. @dispatch)
+More Pythonic
+Widely used in real projects
+"""
+
+class Sample:
+    def __init__(self, value):
+        if isinstance(value, int):
+            self.num = value
+        elif isinstance(value, str):
+            self.name = value
+s1=Sample(100)
+s2=Sample("hello")
+print(s1.num+50)
+print(s2.name+" world")

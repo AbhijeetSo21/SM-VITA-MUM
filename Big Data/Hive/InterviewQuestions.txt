@@ -1,0 +1,45 @@
+What is ?
+  OLTP?
+  OLAP?
+  RDBMS?
+  SQL?
+  Atomicity?
+  Consistency?
+  Isolation?
+  Durability?
+  Hadoop?
+  HDFS?
+  MapReduce?
+  YARN?
+  NameNode?
+  DataNode?
+  ResourceManager?
+  NodeManager?
+  Mapper class?
+  Reducer class?
+  Shuffle in MapReduce?
+  Sort in MapReduce?
+  
+  Hive?
+  Hive's Metastore?
+  Schema?
+  Tez?
+ 
+  Moving Computation is Cheaper than Moving Data?
+  Hive?
+  HiveQL?
+  Thrift Server?
+  JDBC?
+  Sqoop?
+  Flume?
+  Flume Agent?
+  Flume Source?
+  Flume Channel?
+  Flume Sink?
+  Hive metastore?
+  Managed Hive Table?
+  External Hive Table?
+  Partitioned Hive Table?
+  Bucketing ub Hive Table?
+  
+  

@@ -1,0 +1,6 @@
+NumPy and Pandas are technically packages in Python, but functionally we call them libraries because they provide a set of functionalities.
+
+
+how to install numpy:
+
+pip install numpy

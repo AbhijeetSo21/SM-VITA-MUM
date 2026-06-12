@@ -1,0 +1,11 @@
+rdd1 = sc.parallelize([1,2,3,4,5])
+rdd2 = sc.parallelize([3,4,5,6,7])
+
+rdd3 = rdd1.union(rdd2)
+rdd3.collect()
+
+rdd4 = rdd1.intersection(rdd2)
+rdd4.collect()
+
+rdd5 = rdd1.subtract(rdd2)
+rdd5.collect()

@@ -1,0 +1,48 @@
+make sure Python is downloaded from
+	https://www.python.org/downloads/
+		[ any version related to 3 ]
+
+
+install python
+	python-3.10.0-amd64
+[while installation is going on select "set path for python" option which automatically sets the path.]
+
+if path is not set while installation,
+
+
+set following paths
+
+C:\Users\<your_username>\AppData\Local\Programs\Python\Python310\;
+C:\Users\<your_username>\AppData\Local\Programs\Python\Python310\Scripts;
+
+restart command prompt
+	give following commands to check python installation and PIP installation
+	
+		where python
+
+		where pip
+	
+
+install PyCharm
+	pycharm-community-2021.2.3
+[ We need PyCharm only as Python Practial Test will be conducted on Pycharm in the lab. You may have any other IDE on your laptop which you can practice during free time. ]
+
+
+go to command prompt and install a specific package 
+	e.g.
+
+	pip install numpy
+
+		pip install numpy
+
+make sure it installs successfully.
+
+now check its (NumPy's) location it should be inside your "global" environment i.e.
+
+C:\Users\<your_username>\AppData\Local\Programs\Python\Python310\Lib\site-packages
+
+so henceforth when you install any library it will be installed in the above directory (global environment) unless you specifically create a virtual environment and install any library inside it.
+
+
+
+

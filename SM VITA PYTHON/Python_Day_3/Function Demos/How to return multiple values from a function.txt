@@ -1,0 +1,18 @@
+def myfun():
+    return 100 ,200,300
+
+a,b,c=myfun()		# unpack tuple
+print(a,b,c)
+
+
+def calculation(a, b):
+    return a + b, a - b
+
+# get result in tuple format
+# unpack tuple
+
+
+add, sub = calculation(40, 10)		# unpack tuple
+print(add, sub)
+
+

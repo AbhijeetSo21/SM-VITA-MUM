@@ -1,0 +1,6 @@
+\w → letters, digits, underscore
+\d → digits
++ → one or more
+() → capture group
+$ → match at end of string
+

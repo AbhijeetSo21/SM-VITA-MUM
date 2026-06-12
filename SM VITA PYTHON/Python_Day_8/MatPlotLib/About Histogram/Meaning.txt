@@ -1,0 +1,7 @@
+What is a Histogram?
+
+A histogram is a plot that shows how data is distributed by grouping values into intervals (called bins).
+
+It tells us how many data points fall into each range.
+
+It looks like a bar chart, but the x-axis is continuous ranges (bins), not categories.

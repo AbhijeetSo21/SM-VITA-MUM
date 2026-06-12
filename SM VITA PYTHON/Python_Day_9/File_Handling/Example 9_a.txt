@@ -1,0 +1,24 @@
+"""
+"w+" allows writing and reading in the same file handle.
+
+However, since it’s still text mode, you cannot do seek(-5,2) (negative offset from end) → it will raise io.UnsupportedOperation.
+
+""" 
+
+with open("demo.txt", "w+") as f:
+    # Write content
+    f.write("Hello Python World")
+
+    # Move pointer to start before reading
+    f.seek(0, 0)
+    print("First 5 chars:", f.read(5))   # Hello
+
+    f.seek(0, 0)
+    print("After seek(0,0):", f.read(5))  # Hello
+
+    f.seek(6, 0)
+    print("After seek(6,0):", f.read(6))  # Python
+
+    # This will fail in text mode
+    # f.seek(-5, 2)
+    # print("Last 5 chars:", f.read())

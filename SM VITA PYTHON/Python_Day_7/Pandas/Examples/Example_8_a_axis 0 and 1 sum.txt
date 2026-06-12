@@ -1,0 +1,14 @@
+import pandas as pd
+
+data = {
+        "A": [10,40],
+        "B": [20,50],
+        "C": [30,60]
+       }
+
+df = pd.DataFrame(data)
+print(df.to_string(index=False))
+print("\naxis 0 sum\n")
+print(df.sum(axis=0).to_list())
+print("\naxis 1 sum\n")
+print(df.sum(axis=1).to_list())

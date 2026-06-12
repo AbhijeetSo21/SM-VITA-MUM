@@ -1,0 +1,34 @@
+from dataclasses import dataclass
+import mysql.connector as m
+
+mydatabase = m.connect(host="localhost", user="root", password="root", database="pythondb1")
+cursor = mydatabase.cursor()
+query = "insert into dept(dname, loc) values(%s, %s)"
+mylist = [['accounts', 'Mumbai'], ['placement', 'Hyderabad']]
+
+cursor.executemany(query, mylist)
+mydatabase.commit()
+
+What happens internally?
+
+mydatabase = m.connect(...)
+
+	Creates a connection object.
+	Opens a TCP connection to the MySQL server.
+	cursor = mydatabase.cursor()
+	Creates a cursor object, which is used to execute queries.
+	cursor.executemany(query, mylist)
+	Sends all the inserts to the MySQL server.
+	mydatabase.commit()
+	Commits the transaction, making all changes permanent.
+
+What you need to close explicitly
+In raw MySQL Python code, you should always close two things manually:
+	Cursor
+		cursor.close()
+	Database connection
+		mydatabase.close()
+
+If you don’t close them:
+	Cursor: may leak resources on the client side.
+	Connection: the MySQL server will keep the connection open, eventually hitting the max connections limit.

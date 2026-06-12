@@ -1,0 +1,34 @@
+"""
+
+When you call:
+
+play_obj = wave_obj.play()
+
+Audio starts playing in background (asynchronous)
+Python program does NOT wait
+Program finishes immediately
+
+     Result:
+
+Audio may stop abruptly
+Or you may hear nothing
+     What wait_done() does
+play_obj.wait_done()
+
+     It tells Python:
+
+“Wait here until audio playback is complete"
+"""
+
+# pip install simpleaudio
+
+import simpleaudio as sa
+
+# Load the WAV file
+wave_obj = sa.WaveObject.from_wave_file("BAK.wav")
+
+# Play the audio
+play_obj = wave_obj.play()
+
+# Wait until playback is finished
+play_obj.wait_done()

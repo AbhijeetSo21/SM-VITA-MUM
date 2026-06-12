@@ -1,0 +1,26 @@
+"""
+Using return
+"""
+
+def squares(n):
+    result = []
+    for i in range(n):
+        result.append(i*i)
+    return result
+
+print(squares(5))
+
+#  Creates full list → more memory
+
+"""
+Using yield
+"""
+
+def squares(n):
+    for i in range(n):
+        yield i*i
+
+for i in squares(5):
+    print(i)
+
+#  One value at a time → memory efficient

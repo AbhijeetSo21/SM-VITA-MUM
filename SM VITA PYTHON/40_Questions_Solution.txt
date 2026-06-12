@@ -1,0 +1,696 @@
+1. 
+
+# Working of map and split 
+
+import numpy as np
+
+arr1 = list(map(int, input().split(', ')))
+arr2 = list(map(int, input().split()))      # By default splits with a space
+
+print(arr1)
+print(arr2)
+
+arr1_ = np.array(arr1)
+arr2_ = np.array(arr2)
+
+print(arr1_ + arr2_)
+print(arr1_ - arr2_)
+print(arr1_ * arr2_)
+print(arr1_ / arr2_)
+
+
+2. 
+
+a) 
+
+data = {"x": 4, "y": 9, "z": 16, "w": 25}
+
+dict = {key : value for key, value in data.items() if  value > 10}
+print(dict)
+
+b) 
+
+import math
+data = {"x": 4, "y": 9, "z": 16, "w": 25}
+l = {key: int(math.sqrt(value)) for key, value in data.items() }
+print(l)
+
+c)
+
+data = {"x": 4, "y": 9, "z": 16, "w": 25}
+print(min(data.values()))
+l = {key for key, value in data.items() if value == min(data.values())}
+print(l)
+
+
+3. 
+
+def is_prime(n):
+    if n<2:
+        return False
+    for i in range(2, n):
+            if n%i == 0:
+                return False
+    return True
+
+
+for j in range(2, 50):
+    if is_prime(j):
+        print(j)
+
+4. 
+
+def check_sign(num):
+    def is_positive():
+        if num >0:
+            return True
+        else:
+            return False
+    if is_positive():
+        print('Number is positive')
+    else:
+        print('Number is negative or zero')
+
+check_sign(-2)
+
+
+5. 
+
+def check_value(num):
+    def is_greater():
+        if num > 50:
+            return True
+        else:
+            return False
+    if is_greater():
+        print(f'{num} is greater than 50')
+    else:
+        print(f'{num} is less than 50')
+    return is_greater
+
+
+check_value(60)
+check_value(30)
+
+
+6. 
+
+
+def check_divisible(num):
+    def is_divisible():
+        if num%5 == 0:
+            return True
+        else:
+            return False
+
+    if is_divisible():
+        print(f'{num} is divisible by 5')
+    else:
+        print(f'{num} is not divisible by 5')
+    return is_divisible
+
+
+check_divisible(5)
+check_divisible(6)
+
+
+7. 
+
+def check_length(str):
+    def is_long():
+        if len(str) > 5:
+            return True
+        else:
+            return False
+
+    if is_long():
+        print(f'{str} is a long string ')
+    else:
+        print(f'{str} is a short string')
+    return is_long()     # is_long
+
+check_length('Python')
+check_length('Hi')
+
+
+
+8. 
+
+def check_char(ch):
+    def is_vowel():
+        if ch in ['a', 'e', 'i', 'o', 'u']:
+            return True
+        else:
+            return False
+    if is_vowel():
+        print(f'{ch} is a vowel')
+    else:
+        print(f'{ch} is a consonant')
+    return is_vowel()
+
+check_char('a')
+check_char('b')
+
+
+
+9. 
+
+list1 = [i for i in range(1, 11)]
+print(list1)
+
+new_list = [i*2 if i % 2 == 0 else i*3 for i in list1]
+print(new_list)
+
+
+10. 
+
+nums = [-5, -2, 0, 3, 6]
+
+nums_new = [i**2 if i > 0 else 0 if i == 0 else abs(i) for i in nums]
+print(nums_new)
+
+
+11. 
+
+list1 = [i for i in range(1, 11)]
+
+list_new = [i**3 if i%3 == 0 else i**2 for i in list1]
+print(list_new)
+
+
+12. 
+
+
+import numpy as np
+
+arr =  np.array([[10, 20, 30], [40, 50, 60], [70, 80, 90]])
+print(arr)
+print(arr.ndim)
+print(arr.shape)
+
+print(arr[2:3])
+print(arr[:, 0:1])
+print(arr[:2, 1:])
+
+
+13. 
+
+import numpy as np
+
+arr =  np.array([[2, 4, 6], [8, 10, 12], [14, 16, 18]])
+print(arr)
+print(arr.ndim)
+print(arr.shape)
+
+print(arr[1:2])
+print(arr[:, 2:])
+print(arr[:2, :2])
+
+
+14. 
+
+
+import numpy as np
+
+arr =  np.array([[5, 10, 15], [20, 25, 30], [35, 40, 45]])
+print(arr)
+print(arr.ndim)
+print(arr.shape)
+
+print(arr[1][1])
+print(np.diag(arr))
+print(arr.diagonal())
+print([int(arr[i][i]) for i in range(len(arr))])
+
+# print(arr[:2, :2])
+
+print(arr[1:])
+
+
+15. 
+
+n = 4
+row = 1
+count = 0
+
+for i in range(n*(n+1)//2):
+    print(count%2, end=' ')
+    count += 1
+
+    if count == row:
+        print()
+        row += 1
+        count = 0
+
+
+16. 
+
+n = 5
+row = 1
+count = 1
+
+for i in range(n * (n+1)//2):
+    if count % 2 == 1:
+        print(1, end='')
+    else:
+        print(2, end='')
+
+    count += 1
+
+    if count == (row+1):
+        print()
+        row += 1
+        count = 1
+
+
+17. 
+
+
+n = 4
+row = 1
+count = 1
+
+for i in range(n * (n + 1) // 2):
+    print(count, end="")
+    count = 1 - count  
+
+    # check end of row
+    if (i + 1) == row * (row + 1) // 2:
+        print()
+        row += 1
+        count = row % 2
+
+
+18. 
+
+words = ["apple", "bat", "cat"]
+
+dict = {key : key.upper() for key in words}
+print(dict)
+
+
+
+19. 
+
+words = ["python", "java", "c"]
+
+dict = {key : key[0] for key in words}
+print(dict)
+
+
+20. 
+
+
+words = ["hi", "hello", "world"]
+
+dict = {key : len(key)**2 for key in words}
+print(dict)
+
+
+21. 
+
+words = ["apple", "bat", "cat", "elephant"]
+
+dict = {key : len(key) for key in words if len(key)>3}
+print(dict)
+
+22. 
+
+
+words = ["a", "b", "c", "d"]
+print(words.index('a'))
+
+dict = {key : words.index(key) for key in words}
+print(dict)
+
+
+
+23. 
+
+class InvalidMarksError(Exception):
+    def __init(self, message):
+        self.message = message
+        super().__init__(self.message)
+
+def acceptMarks(marks):
+    if marks < 0 or marks > 100:
+        raise InvalidMarksError("Invalid marks")
+    else:
+        print("Valid marks")
+
+try:
+    marks = int(input("Enter the number of marks: "))
+    acceptMarks(marks)
+except InvalidMarksError as e:
+    print(e)
+
+
+24. 
+
+
+class WeakPasswordError(Exception):
+    def __init__(self, message):
+        self.message = message
+        super().__init__(self.message)
+
+
+password = input('Enter Password: ')
+
+def check_password(password):
+    if len(password) < 6:
+        raise WeakPasswordError('Password must be at least 6 characters long')
+    else:
+        print('Password OK')
+
+try:
+    check_password(password)
+except WeakPasswordError as e:
+    print(e.message)
+
+25. 
+
+class InsufficientBalanceError(Exception):
+    def __init__(self, message):
+        self.message = message
+        super().__init__(self.message)
+
+balance = 5000
+amount = int(input("Enter the Amount You want to WithDraw : "))
+
+def withdraw(amount):
+    if amount > balance:
+        raise InsufficientBalanceError('Insufficient Balance')
+    else:
+        print("Withdrawal successful")
+
+try:
+    withdraw(amount)
+except InsufficientBalanceError as e:
+    print(e.message)
+
+26. 
+
+class NotEligibleError(Exception):
+    def __init__(self, message):
+        self.message = message
+        super().__init__(self.message)
+
+age = int(input("Age: "))
+
+def checkVoting(age):
+    if age < 18:
+        raise NotEligibleError('Not Eligible Voter')
+    else:
+        print("You are eligible to vote")
+
+try:
+    checkVoting(age)
+except NotEligibleError as e:
+    print(e.message)
+
+
+27. 
+
+
+class NegativeNumberError(Exception):
+    def __init__(self, message):
+        self.message = message
+        super().__init__(self.message)
+
+num = int(input("Enter a number: "))
+
+def checkNumber(num):
+    if num < 0:
+        raise NegativeNumberError('Negative number')
+    else:
+        print("Valid number")
+
+try:
+    checkNumber(num)
+except NegativeNumberError as e:
+    print(e.message)
+
+
+28. 
+
+print('\n\nUsing Recursion')   # Internal Working ??
+def fib(n):
+    if n <= 1:
+        return n
+    else:
+        return fib(n-1) + fib(n-2)
+for i in range(10):
+    print(fib(i), end = '  ')
+
+
+OR
+
+print('\nUsing For Loop')
+a, b = 0, 1
+for i in range(10):
+    print(a, end ='  ')
+    a, b = b, a+b
+
+OR In List
+
+print('\nUsing List')
+num = []
+for i in range(10):
+    if i  == 0:
+        num += [0]
+    elif i  == 1:
+        num += [1]
+    else:
+        num += [num[i-1] + num[i-2]]
+print(num)
+
+
+29. 
+
+
+import pandas as pd
+dict = {'Product' : ['Pen', 'Pencil', 'Eraser', 'Notebook'],'Price' : [10, 5, 3, 50], 'Quantity' : [10, 200, 150, 75]}
+
+d = pd.DataFrame(dict)
+print(d)
+print()
+print(d.tail(2))
+print()
+print(d.keys())
+
+
+
+30. 
+
+import pandas as pd
+
+dict = {'ID' : [1, 2, 3, 4], 'Name' : ['Amit', 'Rahul', 'Sneha', 'Neha'], 'Marks' : [85, 90, 78, 88]}
+
+df = pd.DataFrame(dict)
+print(df.to_string(index=False))
+print()
+print(df.head(3).to_string(index=False))
+print()
+print(df[['Name']].to_string(index=False))
+print()
+print(df[['Name', 'Marks']].to_string(index=False))
+
+
+
+31. 
+
+
+import pandas as pd
+
+data = {
+    'City': ['Mumbai', 'Delhi', 'Chennai', 'Kolkata'],
+    'Population': [20000000, 18000000, 10000000, 14000000]
+}
+
+df = pd.DataFrame(data)
+
+print(df)
+print()
+print(df.tail(1))
+print()
+print(df.shape)
+
+
+32. 
+
+import math
+num = int(input("Enter a number: "))
+temp = num
+
+sum = 0
+while temp > 0:
+    digit = temp%10
+    sum += math.factorial(digit)
+    temp //= 10
+
+if sum == num:
+    print('Special Number')
+else:
+    print('Not a Special number')
+
+33. 
+
+import math
+num = int(input("Enter a number: "))
+temp = num
+
+sum = 0
+while temp > 0:
+    digit = temp%10
+    sum += math.factorial(digit)
+    temp //= 10
+
+if sum == num:
+    print('Special Number')
+else:
+    print('Not a Special number')
+
+
+
+34. 
+
+
+import math
+
+def sepecial_number(num):
+    sum = 0
+    temp = num
+    while temp > 0:
+        digit = temp%10
+        sum += math.factorial(digit)
+        temp //= 10
+
+    if sum == num:
+        print(num, 'is a Special Number')
+
+for i in range(1, 501):
+    sepecial_number(i)
+
+
+
+35. 
+
+num = int(input("Enter a number: "))
+
+if 100 <= num < 1000:
+    temp = num
+    power = len(str(num))
+    sum = 0
+    while temp > 0:
+        digit = temp%10
+        sum += digit ** power
+        temp //= 10
+
+    if sum == num:
+        print(f'{num} is an Armstrong number')
+    else:
+        print(f'{num} is not an Armstrong number')
+
+else:
+    print('Number is not a 3 digit number')
+
+
+36. 
+
+for num in range(100, 1000):
+    temp = num
+    power = len(str(num))
+    sum = 0
+    while temp > 0:
+        digit = temp % 10
+        sum += digit ** power
+        temp //= 10
+
+    if sum == num:
+        print(f'{num} is an Armstrong number')
+    else:
+        continue
+
+
+Or
+
+def is_Armstrong(num):
+    temp = num
+    power = len(str(num))
+    sum = 0
+    while temp > 0:
+        digit = temp % 10
+        sum += digit ** power
+        temp //= 10
+
+    if sum == num:
+        print(f'{num} is an Armstrong number')
+
+for i in range(100, 1000):
+    is_Armstrong(i)
+
+
+37. 
+
+
+nums = [10, 15, 20, 25, 30, 35, 40]
+
+num2 = [int(i/5) if i % 5== 0 else i * 2 for i in nums]
+print(num2)
+
+
+38. 
+
+set1 = {1, 2, 3, 4, 5}
+set2 = {4, 5, 6, 7, 8}
+
+print(set1.intersection(set2))
+print(set1.difference(set2))
+print(set1.union(set2))
+
+
+39. 
+
+text = "python programming"
+
+str = ''
+for i in text:
+    if i in ['a', 'e', 'i', 'o', 'u']:  # 'aeiou' will also work
+        str += i.upper()
+    else:
+        str += i
+
+print(str)
+
+
+
+40. 
+
+
+data = {"a": 10, "b": 25, "c": 30, "d": 7}
+
+data2 = {k: v**2 if v % 2 == 0 else v**3 for k, v in data.items()}
+print(data2)
+
+
+41. 
+
+# True and 1 are same so True : True will overwrite 1 : []
+# dict = {1 : [1, 2, 3, 45, 9], 'a' : 'Abhijeet', True : True, 4 : 12, 5 : ['a', 'e', 'i', 'o', 'u', 'b']}
+
+dict = {1 : [1, 2, 3, 45, 9], 'a' : 'Abhijeet', False : True, 4 : 12, 5 : ['a', 'e', 'i', 'o', 'u', 'b']}
+# print(len(dict))
+for i in dict:
+    if type(dict[i]) == list:
+        print(len(dict[i]))
+
+
+
+
+
+
+
+
+
+
+

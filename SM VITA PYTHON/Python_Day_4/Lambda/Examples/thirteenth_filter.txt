@@ -1,0 +1,5 @@
+names = ["amit", "rahul", "anita", "john"]
+
+result = list(filter(lambda x: x.startswith('a'), names))
+
+print(result)

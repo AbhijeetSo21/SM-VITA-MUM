@@ -1,0 +1,961 @@
+(base) abhi@Abhijeets-MacBook-Air ~ % cd ~/Downloads
+(base) abhi@Abhijeets-MacBook-Air Downloads % chmod 400 Abhijeet-Key.pem
+(base) abhi@Abhijeets-MacBook-Air Downloads % ssh -i Abhijeet-Key.pem hadoop@ec2-34-224-85-3.compute-1.amazonaws.com
+The authenticity of host 'ec2-34-224-85-3.compute-1.amazonaws.com (34.224.85.3)' can't be established.
+ED25519 key fingerprint is: SHA256:SSS/9K/+f/qQxD00JLo5N93LSMhSFeUPTpmb/RMl7SY
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes 
+Warning: Permanently added 'ec2-34-224-85-3.compute-1.amazonaws.com' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Last login: Thu May  7 12:52:52 2026
+
+       __|  __|_  )
+       _|  (     /   Amazon Linux AMI
+      ___|\___|___|
+
+https://aws.amazon.com/amazon-linux-ami/2018.03-release-notes/
+54 package(s) needed for security, out of 80 available
+Run "sudo yum update" to apply all updates.
+                                                                    
+EEEEEEEEEEEEEEEEEEEE MMMMMMMM           MMMMMMMM RRRRRRRRRRRRRRR    
+E::::::::::::::::::E M:::::::M         M:::::::M R::::::::::::::R   
+EE:::::EEEEEEEEE:::E M::::::::M       M::::::::M R:::::RRRRRR:::::R 
+  E::::E       EEEEE M:::::::::M     M:::::::::M RR::::R      R::::R
+  E::::E             M::::::M:::M   M:::M::::::M   R:::R      R::::R
+  E:::::EEEEEEEEEE   M:::::M M:::M M:::M M:::::M   R:::RRRRRR:::::R 
+  E::::::::::::::E   M:::::M  M:::M:::M  M:::::M   R:::::::::::RR   
+  E:::::EEEEEEEEEE   M:::::M   M:::::M   M:::::M   R:::RRRRRR::::R  
+  E::::E             M:::::M    M:::M    M:::::M   R:::R      R::::R
+  E::::E       EEEEE M:::::M     MMM     M:::::M   R:::R      R::::R
+EE:::::EEEEEEEE::::E M:::::M             M:::::M   R:::R      R::::R
+E::::::::::::::::::E M:::::M             M:::::M RR::::R      R::::R
+EEEEEEEEEEEEEEEEEEEE MMMMMMM             MMMMMMM RRRRRRR      RRRRRR
+                                                                    
+[hadoop@ip-172-31-26-192 ~]$ hive
+
+Logging initialized using configuration in file:/etc/hive/conf.dist/hive-log4j2.properties Async: false
+hive> hdfs dfs -ls /
+    > [hadoop@ip-172-31-26-192 ~]$ hdfs dfs -ls /
+Found 4 items
+drwxr-xr-x   - hdfs hadoop          0 2026-05-07 12:40 /apps
+drwxrwxrwt   - hdfs hadoop          0 2026-05-07 12:41 /tmp
+drwxr-xr-x   - hdfs hadoop          0 2026-05-07 12:59 /user
+drwxr-xr-x   - hdfs hadoop          0 2026-05-07 12:39 /var
+[hadoop@ip-172-31-26-192 ~]$ hdfs dfs -ls /
+Found 4 items
+drwxr-xr-x   - hdfs hadoop          0 2026-05-07 12:40 /apps
+drwxrwxrwt   - hdfs hadoop          0 2026-05-07 12:41 /tmp
+drwxr-xr-x   - hdfs hadoop          0 2026-05-07 12:59 /user
+drwxr-xr-x   - hdfs hadoop          0 2026-05-07 12:39 /var
+[hadoop@ip-172-31-26-192 ~]$ hdfs dfs -mkdir /data
+[hadoop@ip-172-31-26-192 ~]$ hdfs dfs -ls /
+Found 5 items
+drwxr-xr-x   - hdfs   hadoop          0 2026-05-07 12:40 /apps
+drwxr-xr-x   - hadoop hadoop          0 2026-05-07 13:06 /data
+drwxrwxrwt   - hdfs   hadoop          0 2026-05-07 12:41 /tmp
+drwxr-xr-x   - hdfs   hadoop          0 2026-05-07 12:59 /user
+drwxr-xr-x   - hdfs   hadoop          0 2026-05-07 12:39 /var
+[hadoop@ip-172-31-26-192 ~]$ scp -i ~/Downloads/Abhijeet-Ket.pem adult.data.txt hadoop@ec2-34-224-85-3.compute-1.amazonaws.com
+cp: cannot stat ‘adult.data.txt’: No such file or directory
+[hadoop@ip-172-31-26-192 ~]$ scp -i ~/Downloads/Abhijeet-Ket.pem adult.data.txt hadoop@ec2-34-224-85-3.compute-1.amazonaws.com
+cp: cannot stat ‘adult.data.txt’: No such file or directory
+[hadoop@ip-172-31-26-192 ~]$ ^C
+[hadoop@ip-172-31-26-192 ~]$ 
+GNU bash, version 4.2.46(2)-release (x86_64-redhat-linux-gnu)
+[hadoop@ip-172-31-26-192 ~]$ ^V^C
+[hadoop@ip-172-31-26-192 ~]$ ^C
+[hadoop@ip-172-31-26-192 ~]$ exit
+logout
+Connection to ec2-34-224-85-3.compute-1.amazonaws.com closed.
+(base) abhi@Abhijeets-MacBook-Air Downloads % scp -i ~/Downloads/Abhijeet-Ket.pem adult.data.txt hadoop@ec2-34-224-85-3.compute-1.amazonaws.com
+(base) abhi@Abhijeets-MacBook-Air Downloads % ssh -i Abhijeet-Key.pem hadoop@ec2-34-224-85-3.compute-1.amazonaws.com
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Last login: Thu May  7 13:06:13 2026
+
+       __|  __|_  )
+       _|  (     /   Amazon Linux AMI
+      ___|\___|___|
+
+https://aws.amazon.com/amazon-linux-ami/2018.03-release-notes/
+54 package(s) needed for security, out of 80 available
+Run "sudo yum update" to apply all updates.
+                                                                    
+EEEEEEEEEEEEEEEEEEEE MMMMMMMM           MMMMMMMM RRRRRRRRRRRRRRR    
+E::::::::::::::::::E M:::::::M         M:::::::M R::::::::::::::R   
+EE:::::EEEEEEEEE:::E M::::::::M       M::::::::M R:::::RRRRRR:::::R 
+  E::::E       EEEEE M:::::::::M     M:::::::::M RR::::R      R::::R
+  E::::E             M::::::M:::M   M:::M::::::M   R:::R      R::::R
+  E:::::EEEEEEEEEE   M:::::M M:::M M:::M M:::::M   R:::RRRRRR:::::R 
+  E::::::::::::::E   M:::::M  M:::M:::M  M:::::M   R:::::::::::RR   
+  E:::::EEEEEEEEEE   M:::::M   M:::::M   M:::::M   R:::RRRRRR::::R  
+  E::::E             M:::::M    M:::M    M:::::M   R:::R      R::::R
+  E::::E       EEEEE M:::::M     MMM     M:::::M   R:::R      R::::R
+EE:::::EEEEEEEE::::E M:::::M             M:::::M   R:::R      R::::R
+E::::::::::::::::::E M:::::M             M:::::M RR::::R      R::::R
+EEEEEEEEEEEEEEEEEEEE MMMMMMM             MMMMMMM RRRRRRR      RRRRRR
+                                                                    
+[hadoop@ip-172-31-26-192 ~]$ hdfs dfs -put ~/Downloads/adult.data.txt /data/
+put: `/home/hadoop/Downloads/adult.data.txt': No such file or directory
+[hadoop@ip-172-31-26-192 ~]$ exit
+logout
+Connection to ec2-34-224-85-3.compute-1.amazonaws.com closed.
+(base) abhi@Abhijeets-MacBook-Air Downloads % hdfs dfs -put adult.data.txt /data/
+zsh: command not found: hdfs
+(base) abhi@Abhijeets-MacBook-Air Downloads % ssh -i Abhijeet-Key.pem hadoop@ec2-34-224-85-3.compute-1.amazonaws.com
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Last login: Thu May  7 13:12:17 2026 from 152.58.28.124
+
+       __|  __|_  )
+       _|  (     /   Amazon Linux AMI
+      ___|\___|___|
+
+https://aws.amazon.com/amazon-linux-ami/2018.03-release-notes/
+54 package(s) needed for security, out of 80 available
+Run "sudo yum update" to apply all updates.
+                                                                    
+EEEEEEEEEEEEEEEEEEEE MMMMMMMM           MMMMMMMM RRRRRRRRRRRRRRR    
+E::::::::::::::::::E M:::::::M         M:::::::M R::::::::::::::R   
+EE:::::EEEEEEEEE:::E M::::::::M       M::::::::M R:::::RRRRRR:::::R 
+  E::::E       EEEEE M:::::::::M     M:::::::::M RR::::R      R::::R
+  E::::E             M::::::M:::M   M:::M::::::M   R:::R      R::::R
+  E:::::EEEEEEEEEE   M:::::M M:::M M:::M M:::::M   R:::RRRRRR:::::R 
+  E::::::::::::::E   M:::::M  M:::M:::M  M:::::M   R:::::::::::RR   
+  E:::::EEEEEEEEEE   M:::::M   M:::::M   M:::::M   R:::RRRRRR::::R  
+  E::::E             M:::::M    M:::M    M:::::M   R:::R      R::::R
+  E::::E       EEEEE M:::::M     MMM     M:::::M   R:::R      R::::R
+EE:::::EEEEEEEE::::E M:::::M             M:::::M   R:::R      R::::R
+E::::::::::::::::::E M:::::M             M:::::M RR::::R      R::::R
+EEEEEEEEEEEEEEEEEEEE MMMMMMM             MMMMMMM RRRRRRR      RRRRRR
+                                                                    
+[hadoop@ip-172-31-26-192 ~]$ exit
+logout
+Connection to ec2-34-224-85-3.compute-1.amazonaws.com closed.
+(base) abhi@Abhijeets-MacBook-Air Downloads % scp -i Abhijeet-Key.pem adult.data.txt hadoop@ec2-34-224-85-3.compute-1.amazonaws.com:/home/hadoop/
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+adult.data.txt                                                             100% 3881KB   1.1MB/s   00:03    
+(base) abhi@Abhijeets-MacBook-Air Downloads % ssh -i Abhijeet-Key.pem hadoop@ec2-34-224-85-3.compute-1.amazonaws.com
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Last login: Thu May  7 13:17:11 2026 from 152.58.28.124
+
+       __|  __|_  )
+       _|  (     /   Amazon Linux AMI
+      ___|\___|___|
+
+https://aws.amazon.com/amazon-linux-ami/2018.03-release-notes/
+54 package(s) needed for security, out of 80 available
+Run "sudo yum update" to apply all updates.
+                                                                    
+EEEEEEEEEEEEEEEEEEEE MMMMMMMM           MMMMMMMM RRRRRRRRRRRRRRR    
+E::::::::::::::::::E M:::::::M         M:::::::M R::::::::::::::R   
+EE:::::EEEEEEEEE:::E M::::::::M       M::::::::M R:::::RRRRRR:::::R 
+  E::::E       EEEEE M:::::::::M     M:::::::::M RR::::R      R::::R
+  E::::E             M::::::M:::M   M:::M::::::M   R:::R      R::::R
+  E:::::EEEEEEEEEE   M:::::M M:::M M:::M M:::::M   R:::RRRRRR:::::R 
+  E::::::::::::::E   M:::::M  M:::M:::M  M:::::M   R:::::::::::RR   
+  E:::::EEEEEEEEEE   M:::::M   M:::::M   M:::::M   R:::RRRRRR::::R  
+  E::::E             M:::::M    M:::M    M:::::M   R:::R      R::::R
+  E::::E       EEEEE M:::::M     MMM     M:::::M   R:::R      R::::R
+EE:::::EEEEEEEE::::E M:::::M             M:::::M   R:::R      R::::R
+E::::::::::::::::::E M:::::M             M:::::M RR::::R      R::::R
+EEEEEEEEEEEEEEEEEEEE MMMMMMM             MMMMMMM RRRRRRR      RRRRRR
+                                                                    
+[hadoop@ip-172-31-26-192 ~]$ ls
+adult.data.txt
+[hadoop@ip-172-31-26-192 ~]$ hdfs dfs -put adult.data.txt /data/
+[hadoop@ip-172-31-26-192 ~]$ hdfs dfs -ls /data
+Found 1 items
+-rw-r--r--   1 hadoop hadoop    3974305 2026-05-07 13:22 /data/adult.data.txt
+[hadoop@ip-172-31-26-192 ~]$ hive
+
+Logging initialized using configuration in file:/etc/hive/conf.dist/hive-log4j2.properties Async: false
+hive> CREATE TABLE adult_managed (
+    >     age INT,
+    >     workclass STRING,
+    >     fnlwgt INT,
+    >     education STRING,
+    >     education_num INT,
+    >     marital_status STRING,
+    >     occupation STRING,
+    >     relationship STRING,
+    >     race STRING,
+    >     sex STRING,
+    >     capital_gain INT,
+    >     capital_loss INT,
+    >     hours_per_week INT,
+    >     native_country STRING,
+    >     income STRING
+    > )
+    > ROW FORMAT DELIMITED
+    > FIELDS TERMINATED BY ','
+    > STORED AS TEXTFILE;
+OK
+Time taken: 1.712 seconds
+hive> LOAD DATA INPATH '/data/adult.data.txt' INTO TABLE adult_managed;
+Loading data to table default.adult_managed
+OK
+Time taken: 2.364 seconds
+hive> select * from adult_managed limit 5;
+OK
+39	 State-gov	NULL	 Bachelors	NULL	 Never-married	 Adm-clerical	 Not-in-family	 White	 Male	NULL	NULL	NULL	 United-States	 <=50K
+50	 Self-emp-not-inc	NULL	 Bachelors	NULL	 Married-civ-spouse	 Exec-managerial	 Husband	 White	 Male	NULL	NULL	NULL	 United-States	 <=50K
+38	 Private	NULL	 HS-grad	NULL	 Divorced	 Handlers-cleaners	 Not-in-family	 White	 Male	NULL	NULL	NULL	 United-States	 <=50K
+53	 Private	NULL	 11th	NULL	 Married-civ-spouse	 Handlers-cleaners	 Husband	 Black	 Male	NULL	NULL	NULL	 United-States	 <=50K
+28	 Private	NULL	 Bachelors	NULL	 Married-civ-spouse	 Prof-specialty	 Wife	 Black	 Female	NULL	NULL	NULL	 Cuba	 <=50K
+Time taken: 1.739 seconds, Fetched: 5 row(s)
+hive> describe formatted adult_managed;
+OK
+# col_name            	data_type           	comment             
+	 	 
+age                 	int                 	                    
+workclass           	string              	                    
+fnlwgt              	int                 	                    
+education           	string              	                    
+education_num       	int                 	                    
+marital_status      	string              	                    
+occupation          	string              	                    
+relationship        	string              	                    
+race                	string              	                    
+sex                 	string              	                    
+capital_gain        	int                 	                    
+capital_loss        	int                 	                    
+hours_per_week      	int                 	                    
+native_country      	string              	                    
+income              	string              	                    
+	 	 
+# Detailed Table Information	 	 
+Database:           	default             	 
+Owner:              	hadoop              	 
+CreateTime:         	Thu May 07 13:25:59 UTC 2026	 
+LastAccessTime:     	UNKNOWN             	 
+Retention:          	0                   	 
+Location:           	hdfs://ip-172-31-26-192.ec2.internal:8020/user/hive/warehouse/adult_managed	 
+Table Type:         	MANAGED_TABLE       	 
+Table Parameters:	 	 
+	numFiles            	1                   
+	numRows             	0                   
+	rawDataSize         	0                   
+	totalSize           	3974305             
+	transient_lastDdlTime	1778160434          
+	 	 
+# Storage Information	 	 
+SerDe Library:      	org.apache.hadoop.hive.serde2.lazy.LazySimpleSerDe	 
+InputFormat:        	org.apache.hadoop.mapred.TextInputFormat	 
+OutputFormat:       	org.apache.hadoop.hive.ql.io.HiveIgnoreKeyTextOutputFormat	 
+Compressed:         	No                  	 
+Num Buckets:        	-1                  	 
+Bucket Columns:     	[]                  	 
+Sort Columns:       	[]                  	 
+Storage Desc Params:	 	 
+	field.delim         	,                   
+	serialization.format	,                   
+Time taken: 0.1 seconds, Fetched: 44 row(s)
+hive> CREATE EXTERNAL TABLE adult_external (
+    >     age INT,
+    >     workclass STRING,
+    >     fnlwgt INT,
+    >     education STRING,
+    >     education_num INT,
+    >     marital_status STRING,
+    >     occupation STRING,
+    >     relationship STRING,
+    >     race STRING,
+    >     sex STRING,
+    >     capital_gain INT,
+    >     capital_loss INT,
+    >     hours_per_week INT,
+    >     native_country STRING,
+    >     income STRING
+    > )
+    > ROW FORMAT DELIMITED
+    > FIELDS TERMINATED BY ','
+    > STORED AS TEXTFILE
+    > LOCATION '/user/hive/warehouse/adult_managed';
+OK
+Time taken: 0.161 seconds
+hive> drop table adult_managed;
+OK
+Time taken: 5.606 seconds
+hive> CREATE EXTERNAL TABLE adult_external (
+    >     age INT,
+    >     workclass STRING,
+    >     fnlwgt INT,
+    >     education STRING,
+    >     education_num INT,
+    >     marital_status STRING,
+    >     occupation STRING,
+    >     relationship STRING,
+    >     race STRING,
+    >     sex STRING,
+    >     capital_gain INT,
+    >     capital_loss INT,
+    >     hours_per_week INT,
+    >     native_country STRING,
+    >     income STRING
+    > )
+    > ROW FORMAT DELIMITED
+    > FIELDS TERMINATED BY ','
+    > STORED AS TEXTFILE
+    > LOCATION '/user/hive/warehouse/adult_managed';
+FAILED: Execution Error, return code 1 from org.apache.hadoop.hive.ql.exec.DDLTask. AlreadyExistsException(message:Table adult_external already exists)
+hive> drop adult_external
+    > ;
+NoViableAltException(24@[846:1: ddlStatement : ( createDatabaseStatement | switchDatabaseStatement | dropDatabaseStatement | createTableStatement | dropTableStatement | truncateTableStatement | alterStatement | descStatement | showStatement | metastoreCheck | createViewStatement | createMaterializedViewStatement | dropViewStatement | dropMaterializedViewStatement | createFunctionStatement | createMacroStatement | createIndexStatement | dropIndexStatement | dropFunctionStatement | reloadFunctionStatement | dropMacroStatement | analyzeStatement | lockStatement | unlockStatement | lockDatabase | unlockDatabase | createRoleStatement | dropRoleStatement | ( grantPrivileges )=> grantPrivileges | ( revokePrivileges )=> revokePrivileges | showGrants | showRoleGrants | showRolePrincipals | showRoles | grantRole | revokeRole | setRole | showCurrentRole | abortTransactionStatement );])
+	at org.antlr.runtime.DFA.noViableAlt(DFA.java:158)
+	at org.antlr.runtime.DFA.predict(DFA.java:144)
+	at org.apache.hadoop.hive.ql.parse.HiveParser.ddlStatement(HiveParser.java:3757)
+	at org.apache.hadoop.hive.ql.parse.HiveParser.execStatement(HiveParser.java:2382)
+	at org.apache.hadoop.hive.ql.parse.HiveParser.statement(HiveParser.java:1333)
+	at org.apache.hadoop.hive.ql.parse.ParseDriver.parse(ParseDriver.java:208)
+	at org.apache.hadoop.hive.ql.parse.ParseUtils.parse(ParseUtils.java:77)
+	at org.apache.hadoop.hive.ql.parse.ParseUtils.parse(ParseUtils.java:70)
+	at org.apache.hadoop.hive.ql.Driver.compile(Driver.java:468)
+	at org.apache.hadoop.hive.ql.Driver.compileInternal(Driver.java:1317)
+	at org.apache.hadoop.hive.ql.Driver.runInternal(Driver.java:1457)
+	at org.apache.hadoop.hive.ql.Driver.run(Driver.java:1237)
+	at org.apache.hadoop.hive.ql.Driver.run(Driver.java:1227)
+	at org.apache.hadoop.hive.cli.CliDriver.processLocalCmd(CliDriver.java:233)
+	at org.apache.hadoop.hive.cli.CliDriver.processCmd(CliDriver.java:184)
+	at org.apache.hadoop.hive.cli.CliDriver.processLine(CliDriver.java:403)
+	at org.apache.hadoop.hive.cli.CliDriver.executeDriver(CliDriver.java:821)
+	at org.apache.hadoop.hive.cli.CliDriver.run(CliDriver.java:759)
+	at org.apache.hadoop.hive.cli.CliDriver.main(CliDriver.java:686)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.apache.hadoop.util.RunJar.run(RunJar.java:239)
+	at org.apache.hadoop.util.RunJar.main(RunJar.java:153)
+FAILED: ParseException line 1:5 cannot recognize input near 'drop' 'adult_external' '<EOF>' in ddl statement
+hive> drop table adult_external;
+OK
+Time taken: 0.105 seconds
+hive> 
+[1]+  Stopped                 hive
+[hadoop@ip-172-31-26-192 ~]$ exit
+logout
+There are stopped jobs.
+[hadoop@ip-172-31-26-192 ~]$ ^C
+[hadoop@ip-172-31-26-192 ~]$ quit
+-bash: quit: command not found
+[hadoop@ip-172-31-26-192 ~]$ q
+-bash: q: command not found
+[hadoop@ip-172-31-26-192 ~]$ ^C
+[hadoop@ip-172-31-26-192 ~]$ ^C
+[hadoop@ip-172-31-26-192 ~]$ ^V^V^V^C^C
+[hadoop@ip-172-31-26-192 ~]$ ^C
+[hadoop@ip-172-31-26-192 ~]$ ^C
+[hadoop@ip-172-31-26-192 ~]$ ^C
+[hadoop@ip-172-31-26-192 ~]$ 
+[hadoop@ip-172-31-26-192 ~]$ 
+[hadoop@ip-172-31-26-192 ~]$ 
+[hadoop@ip-172-31-26-192 ~]$ exit
+logout
+There are stopped jobs.
+[hadoop@ip-172-31-26-192 ~]$ exit;
+logout
+Connection to ec2-34-224-85-3.compute-1.amazonaws.com closed.
+(base) abhi@Abhijeets-MacBook-Air Downloads % scp -i Abhijeet-Key.pem adult.data.txt hadoop@ec2-34-224-85-3.compute-1.amazonaws.com:/home/hadoop/
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+adult.data.txt                                                             100% 3881KB 932.6KB/s   00:04    
+(base) abhi@Abhijeets-MacBook-Air Downloads % ssh -i Abhijeet-Key.pem hadoop@ec2-34-224-85-3.compute-1.amazonaws.com
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Last login: Thu May  7 13:30:38 2026
+
+       __|  __|_  )
+       _|  (     /   Amazon Linux AMI
+      ___|\___|___|
+
+https://aws.amazon.com/amazon-linux-ami/2018.03-release-notes/
+54 package(s) needed for security, out of 80 available
+Run "sudo yum update" to apply all updates.
+                                                                    
+EEEEEEEEEEEEEEEEEEEE MMMMMMMM           MMMMMMMM RRRRRRRRRRRRRRR    
+E::::::::::::::::::E M:::::::M         M:::::::M R::::::::::::::R   
+EE:::::EEEEEEEEE:::E M::::::::M       M::::::::M R:::::RRRRRR:::::R 
+  E::::E       EEEEE M:::::::::M     M:::::::::M RR::::R      R::::R
+  E::::E             M::::::M:::M   M:::M::::::M   R:::R      R::::R
+  E:::::EEEEEEEEEE   M:::::M M:::M M:::M M:::::M   R:::RRRRRR:::::R 
+  E::::::::::::::E   M:::::M  M:::M:::M  M:::::M   R:::::::::::RR   
+  E:::::EEEEEEEEEE   M:::::M   M:::::M   M:::::M   R:::RRRRRR::::R  
+  E::::E             M:::::M    M:::M    M:::::M   R:::R      R::::R
+  E::::E       EEEEE M:::::M     MMM     M:::::M   R:::R      R::::R
+EE:::::EEEEEEEE::::E M:::::M             M:::::M   R:::R      R::::R
+E::::::::::::::::::E M:::::M             M:::::M RR::::R      R::::R
+EEEEEEEEEEEEEEEEEEEE MMMMMMM             MMMMMMM RRRRRRR      RRRRRR
+                                                                    
+[hadoop@ip-172-31-26-192 ~]$ hdfs dfs -put adult.data.txt /data/
+[hadoop@ip-172-31-26-192 ~]$ hdfs dfs -mkdir /managed_data
+[hadoop@ip-172-31-26-192 ~]$ hdfs dfs -mkdir /external_data
+[hadoop@ip-172-31-26-192 ~]$ hdfs dfs -ls /
+Found 7 items
+drwxr-xr-x   - hdfs   hadoop          0 2026-05-07 12:40 /apps
+drwxr-xr-x   - hadoop hadoop          0 2026-05-07 13:45 /data
+drwxr-xr-x   - hadoop hadoop          0 2026-05-07 13:46 /external_data
+drwxr-xr-x   - hadoop hadoop          0 2026-05-07 13:46 /managed_data
+drwxrwxrwt   - hdfs   hadoop          0 2026-05-07 12:41 /tmp
+drwxr-xr-x   - hdfs   hadoop          0 2026-05-07 12:59 /user
+drwxr-xr-x   - hdfs   hadoop          0 2026-05-07 12:39 /var
+[hadoop@ip-172-31-26-192 ~]$ hdfs dfs -put adult.data.txt /managed_data/
+[hadoop@ip-172-31-26-192 ~]$ hdfs dfs -put adult.data.txt /external_data/
+[hadoop@ip-172-31-26-192 ~]$ hive
+
+Logging initialized using configuration in file:/etc/hive/conf.dist/hive-log4j2.properties Async: false
+hive> CREATE TABLE adult_managed (
+    >     age INT,
+    >     workclass STRING,
+    >     fnlwgt INT,
+    >     education STRING,
+    >     education_num INT,
+    >     marital_status STRING,
+    >     occupation STRING,
+    >     relationship STRING,
+    >     race STRING,
+    >     sex STRING,
+    >     capital_gain INT,
+    >     capital_loss INT,
+    >     hours_per_week INT,
+    >     native_country STRING,
+    >     income STRING
+    > )
+    > ROW FORMAT DELIMITED
+    > FIELDS TERMINATED BY ','
+    > STORED AS TEXTFILE;
+OK
+Time taken: 0.925 seconds
+hive> LOAD DATA INPATH '/managed_data/adult.data.txt'
+    > INTO TABLE adult_managed;
+Loading data to table default.adult_managed
+OK
+Time taken: 0.713 seconds
+hive> CREATE EXTERNAL TABLE adult_external (
+    >     age INT,
+    >     workclass STRING,
+    >     fnlwgt INT,
+    >     education STRING,
+    >     education_num INT,
+    >     marital_status STRING,
+    >     occupation STRING,
+    >     relationship STRING,
+    >     race STRING,
+    >     sex STRING,
+    >     capital_gain INT,
+    >     capital_loss INT,
+    >     hours_per_week INT,
+    >     native_country STRING,
+    >     income STRING
+    > )
+    > ROW FORMAT DELIMITED
+    > FIELDS TERMINATED BY ','
+    > STORED AS TEXTFILE
+    > LOCATION '/external_data';
+OK
+Time taken: 0.074 seconds
+hive> SELECT COUNT(*) FROM adult_external;
+Query ID = hadoop_20260507135138_086b8261-f5cc-4115-810a-24186eb7fe50
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1778157643075_0003)
+
+----------------------------------------------------------------------------------------------
+        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+----------------------------------------------------------------------------------------------
+Map 1 .......... container     SUCCEEDED      1          1        0        0       0       0  
+Reducer 2 ...... container     SUCCEEDED      1          1        0        0       0       0  
+----------------------------------------------------------------------------------------------
+VERTICES: 02/02  [==========================>>] 100%  ELAPSED TIME: 6.00 s     
+----------------------------------------------------------------------------------------------
+OK
+32562
+Time taken: 9.588 seconds, Fetched: 1 row(s)
+hive> exit;
+[hadoop@ip-172-31-26-192 ~]$ hdfs dfs -ls /user/hive/warehouse/
+Found 1 items
+drwxrwxrwt   - hadoop hadoop          0 2026-05-07 13:50 /user/hive/warehouse/adult_managed
+[hadoop@ip-172-31-26-192 ~]$ hdfs dfs -ls /external_data
+Found 1 items
+-rw-r--r--   1 hadoop hadoop    3974305 2026-05-07 13:48 /external_data/adult.data.txt
+[hadoop@ip-172-31-26-192 ~]$ DROP TABLE adult_managed;
+-bash: DROP: command not found
+[hadoop@ip-172-31-26-192 ~]$ hive
+
+Logging initialized using configuration in file:/etc/hive/conf.dist/hive-log4j2.properties Async: false
+hive> DROP TABLE adult_managed;
+OK
+Time taken: 0.68 seconds
+hive> exit;
+[hadoop@ip-172-31-26-192 ~]$ hdfs dfs -ls /external_data
+Found 1 items
+-rw-r--r--   1 hadoop hadoop    3974305 2026-05-07 13:48 /external_data/adult.data.txt
+[hadoop@ip-172-31-26-192 ~]$ hive
+
+Logging initialized using configuration in file:/etc/hive/conf.dist/hive-log4j2.properties Async: false
+hive> DROP TABLE adult_external;
+OK
+Time taken: 0.64 seconds
+hive> exit;
+[hadoop@ip-172-31-26-192 ~]$ hdfs dfs -ls /external_data
+Found 1 items
+-rw-r--r--   1 hadoop hadoop    3974305 2026-05-07 13:48 /external_data/adult.data.txt
+[hadoop@ip-172-31-26-192 ~]$ CREATE TABLE adult_managed (
+-bash: syntax error near unexpected token `('
+[hadoop@ip-172-31-26-192 ~]$     age INT,
+-bash: age: command not found
+[hadoop@ip-172-31-26-192 ~]$     workclass STRING,
+-bash: workclass: command not found
+[hadoop@ip-172-31-26-192 ~]$     fnlwgt INT,
+-bash: fnlwgt: command not found
+[hadoop@ip-172-31-26-192 ~]$     education STRING,
+-bash: education: command not found
+[hadoop@ip-172-31-26-192 ~]$     education_num INT,
+-bash: education_num: command not found
+[hadoop@ip-172-31-26-192 ~]$     marital_status STRING,
+-bash: marital_status: command not found
+[hadoop@ip-172-31-26-192 ~]$     occupation STRING,
+-bash: occupation: command not found
+[hadoop@ip-172-31-26-192 ~]$     relationship STRING,
+-bash: relationship: command not found
+[hadoop@ip-172-31-26-192 ~]$     race STRING,
+-bash: race: command not found
+[hadoop@ip-172-31-26-192 ~]$     sex STRING,
+-bash: sex: command not found
+[hadoop@ip-172-31-26-192 ~]$     capital_gain INT,
+-bash: capital_gain: command not found
+[hadoop@ip-172-31-26-192 ~]$     capital_loss INT,
+-bash: capital_loss: command not found
+[hadoop@ip-172-31-26-192 ~]$     hours_per_week INT,
+-bash: hours_per_week: command not found
+[hadoop@ip-172-31-26-192 ~]$     native_country STRING,
+-bash: native_country: command not found
+[hadoop@ip-172-31-26-192 ~]$     income STRING
+-bash: income: command not found
+[hadoop@ip-172-31-26-192 ~]$ )
+-bash: syntax error near unexpected token `)'
+[hadoop@ip-172-31-26-192 ~]$ ROW FORMAT DELIMITED
+-bash: ROW: command not found
+[hadoop@ip-172-31-26-192 ~]$ FIELDS TERMINATED BY ','
+-bash: FIELDS: command not found
+[hadoop@ip-172-31-26-192 ~]$ hive
+
+Logging initialized using configuration in file:/etc/hive/conf.dist/hive-log4j2.properties Async: false
+hive> CREATE TABLE adult_managed (
+    >     age INT,
+    >     workclass STRING,
+    >     fnlwgt INT,
+    >     education STRING,
+    >     education_num INT,
+    >     marital_status STRING,
+    >     occupation STRING,
+    >     relationship STRING,
+    >     race STRING,
+    >     sex STRING,
+    >     capital_gain INT,
+    >     capital_loss INT,
+    >     hours_per_week INT,
+    >     native_country STRING,
+    >     income STRING
+    > )
+    > ROW FORMAT DELIMITED
+    > FIELDS TERMINATED BY ','
+    > STORED AS TEXTFILE;
+OK
+Time taken: 1.034 seconds
+hive> LOAD DATA INPATH '/data/adult.data'
+    > INTO TABLE adult_managed;
+FAILED: SemanticException Line 1:17 Invalid path ''/data/adult.data'': No files matching path hdfs://ip-172-31-26-192.ec2.internal:8020/data/adult.data
+hive> LOAD DATA INPATH '/data/adult.data'
+    > INTO TABLE adult_managed;
+FAILED: SemanticException Line 1:17 Invalid path ''/data/adult.data'': No files matching path hdfs://ip-172-31-26-192.ec2.internal:8020/data/adult.data
+hive> LOAD DATA INPATH '/data/adult.data.txt'
+    > INTO TABLE adult_managed;
+Loading data to table default.adult_managed
+OK
+Time taken: 0.652 seconds
+hive> SELECT AVG(age) AS average_age
+    > FROM adult_managed;
+Query ID = hadoop_20260507140235_8db23206-4a68-4cd3-bcf5-64ad85ca2065
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1778157643075_0006)
+
+----------------------------------------------------------------------------------------------
+        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+----------------------------------------------------------------------------------------------
+Map 1 .......... container     SUCCEEDED      1          1        0        0       0       0  
+Reducer 2 ...... container     SUCCEEDED      1          1        0        0       0       0  
+----------------------------------------------------------------------------------------------
+VERTICES: 02/02  [==========================>>] 100%  ELAPSED TIME: 5.50 s     
+----------------------------------------------------------------------------------------------
+OK
+38.58164675532078
+Time taken: 9.376 seconds, Fetched: 1 row(s)
+hive> SELECT workclass,
+    >        COUNT(*) AS total_people
+    > FROM adult_managed
+    > WHERE TRIM(workclass) != '?'
+    > GROUP BY workclass
+    > ORDER BY total_people DESC;
+Query ID = hadoop_20260507140337_7514e6e7-e714-4a1f-be56-6e62c255077b
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1778157643075_0006)
+
+----------------------------------------------------------------------------------------------
+        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+----------------------------------------------------------------------------------------------
+Map 1 .......... container     SUCCEEDED      1          1        0        0       0       0  
+Reducer 2 ...... container     SUCCEEDED      1          1        0        0       0       0  
+Reducer 3 ...... container     SUCCEEDED      1          1        0        0       0       0  
+----------------------------------------------------------------------------------------------
+VERTICES: 03/03  [==========================>>] 100%  ELAPSED TIME: 6.49 s     
+----------------------------------------------------------------------------------------------
+OK
+ Private	22696
+ Self-emp-not-inc	2541
+ Local-gov	2093
+ State-gov	1298
+ Self-emp-inc	1116
+ Federal-gov	960
+ Without-pay	14
+ Never-worked	7
+Time taken: 7.35 seconds, Fetched: 8 row(s)
+hive> SELECT MAX(age) AS max_age,
+    >        MIN(age) AS min_age
+    > FROM adult_managed;
+Query ID = hadoop_20260507140558_736d477b-460e-421a-b7df-314e30d7ffc7
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1778157643075_0006)
+
+----------------------------------------------------------------------------------------------
+        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+----------------------------------------------------------------------------------------------
+Map 1 .......... container     SUCCEEDED      1          1        0        0       0       0  
+Reducer 2 ...... container     SUCCEEDED      1          1        0        0       0       0  
+----------------------------------------------------------------------------------------------
+VERTICES: 02/02  [==========================>>] 100%  ELAPSED TIME: 5.70 s     
+----------------------------------------------------------------------------------------------
+OK
+90	17
+Time taken: 6.353 seconds, Fetched: 1 row(s)
+hive> SELECT 
+    > ROUND(
+    >     100.0 * SUM(CASE WHEN TRIM(income) = '>50K' THEN 1 ELSE 0 END)
+    >     / COUNT(*),
+    > 2) AS percentage_above_50k
+    > FROM adult_managed;
+Query ID = hadoop_20260507141003_7f766ece-9ec8-440e-a16b-b5509321d375
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1778157643075_0006)
+
+----------------------------------------------------------------------------------------------
+        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+----------------------------------------------------------------------------------------------
+Map 1 .......... container     SUCCEEDED      1          1        0        0       0       0  
+Reducer 2 ...... container     SUCCEEDED      1          1        0        0       0       0  
+----------------------------------------------------------------------------------------------
+VERTICES: 02/02  [==========================>>] 100%  ELAPSED TIME: 6.10 s     
+----------------------------------------------------------------------------------------------
+OK
+24.08
+Time taken: 6.763 seconds, Fetched: 1 row(s)
+hive> SELECT occupation,
+    >        AVG(hours_per_week) AS avg_hours
+    > FROM adult_managed
+    > WHERE TRIM(occupation) != '?'
+    > GROUP BY occupation
+    > ORDER BY avg_hours DESC
+    > LIMIT 5;
+Query ID = hadoop_20260507141107_0ae60ef7-7ca4-433a-86ab-1b9df29922a2
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1778157643075_0006)
+
+----------------------------------------------------------------------------------------------
+        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+----------------------------------------------------------------------------------------------
+Map 1 .......... container     SUCCEEDED      1          1        0        0       0       0  
+Reducer 2 ...... container     SUCCEEDED      1          1        0        0       0       0  
+Reducer 3 ...... container     SUCCEEDED      1          1        0        0       0       0  
+----------------------------------------------------------------------------------------------
+VERTICES: 03/03  [==========================>>] 100%  ELAPSED TIME: 6.60 s     
+----------------------------------------------------------------------------------------------
+OK
+ Adm-clerical	NULL
+ Transport-moving	NULL
+ Craft-repair	NULL
+ Exec-managerial	NULL
+ Farming-fishing	NULL
+Time taken: 7.193 seconds, Fetched: 5 row(s)
+hive> SELECT education,
+    >        COUNT(*) AS total_people
+    > FROM adult_managed
+    > GROUP BY education
+    > ORDER BY total_people DESC
+    > LIMIT 1;
+Query ID = hadoop_20260507141307_7b6e33b7-440d-4f40-ac7b-87e98e7c1576
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1778157643075_0006)
+
+----------------------------------------------------------------------------------------------
+        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+----------------------------------------------------------------------------------------------
+Map 1 .......... container     SUCCEEDED      1          1        0        0       0       0  
+Reducer 2 ...... container     SUCCEEDED      1          1        0        0       0       0  
+Reducer 3 ...... container     SUCCEEDED      1          1        0        0       0       0  
+----------------------------------------------------------------------------------------------
+VERTICES: 03/03  [==========================>>] 100%  ELAPSED TIME: 6.07 s     
+----------------------------------------------------------------------------------------------
+OK
+ HS-grad	10501
+Time taken: 6.693 seconds, Fetched: 1 row(s)
+hive> SELECT COUNT(*) AS married_bachelors
+    > FROM adult_managed
+    > WHERE marital_status LIKE ' Married%'
+    > AND education = ' Bachelors';
+Query ID = hadoop_20260507141331_3dba8426-6680-4fd5-83bd-d704cbd3485a
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1778157643075_0006)
+
+----------------------------------------------------------------------------------------------
+        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+----------------------------------------------------------------------------------------------
+Map 1 .......... container     SUCCEEDED      1          1        0        0       0       0  
+Reducer 2 ...... container     SUCCEEDED      1          1        0        0       0       0  
+----------------------------------------------------------------------------------------------
+VERTICES: 02/02  [==========================>>] 100%  ELAPSED TIME: 5.91 s     
+----------------------------------------------------------------------------------------------
+OK
+2840
+Time taken: 6.498 seconds, Fetched: 1 row(s)
+hive> SELECT race,
+    >        sex,
+    >        AVG(age) AS avg_age
+    > FROM adult_managed
+    > GROUP BY race, sex
+    > ORDER BY race, sex;
+Query ID = hadoop_20260507141353_b09be618-07b4-4d4d-8feb-16085294428d
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1778157643075_0006)
+
+----------------------------------------------------------------------------------------------
+        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+----------------------------------------------------------------------------------------------
+Map 1 .......... container     SUCCEEDED      1          1        0        0       0       0  
+Reducer 2 ...... container     SUCCEEDED      1          1        0        0       0       0  
+Reducer 3 ...... container     SUCCEEDED      1          1        0        0       0       0  
+----------------------------------------------------------------------------------------------
+VERTICES: 03/03  [==========================>>] 100%  ELAPSED TIME: 4.79 s     
+----------------------------------------------------------------------------------------------
+OK
+NULL	NULL	NULL
+ Amer-Indian-Eskimo	 Female	37.11764705882353
+ Amer-Indian-Eskimo	 Male	37.208333333333336
+ Asian-Pac-Islander	 Female	35.089595375722546
+ Asian-Pac-Islander	 Male	39.073593073593074
+ Black	 Female	37.854019292604505
+ Black	 Male	37.68260038240918
+ Other	 Female	31.678899082568808
+ Other	 Male	34.65432098765432
+ White	 Female	36.811617681092336
+ White	 Male	39.65249817461145
+Time taken: 5.466 seconds, Fetched: 11 row(s)
+hive> SELECT occupation,
+    >        ROUND(
+    >            100.0 * SUM(
+    >                CASE 
+    >                    WHEN TRIM(income) = '>50K' THEN 1
+    >                    ELSE 0
+    >                END
+    >            ) / COUNT(*),
+    >        2) AS high_income_percentage
+    > FROM adult_managed
+    > WHERE TRIM(occupation) != '?'
+    > GROUP BY occupation
+    > ORDER BY high_income_percentage DESC
+    > LIMIT 1;
+Query ID = hadoop_20260507141414_61b57aa7-87e6-4e46-815f-823c74053348
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1778157643075_0006)
+
+----------------------------------------------------------------------------------------------
+        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+----------------------------------------------------------------------------------------------
+Map 1 .......... container     SUCCEEDED      1          1        0        0       0       0  
+Reducer 2 ...... container     SUCCEEDED      1          1        0        0       0       0  
+Reducer 3 ...... container     SUCCEEDED      1          1        0        0       0       0  
+----------------------------------------------------------------------------------------------
+VERTICES: 03/03  [==========================>>] 100%  ELAPSED TIME: 6.23 s     
+----------------------------------------------------------------------------------------------
+OK
+ Exec-managerial	48.40
+Time taken: 6.848 seconds, Fetched: 1 row(s)
+hive> SELECT occupation,
+    >        total_people,
+    >        RANK() OVER (ORDER BY total_people DESC) AS occupation_rank
+    > FROM (
+    >     SELECT occupation,
+    >            COUNT(*) AS total_people
+    >     FROM adult_managed
+    >     WHERE TRIM(occupation) != '?'
+    >     GROUP BY occupation
+    > ) temp;
+Query ID = hadoop_20260507141440_13052e9e-c993-4531-bc8c-d814c9faa34d
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1778157643075_0006)
+
+----------------------------------------------------------------------------------------------
+        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+----------------------------------------------------------------------------------------------
+Map 1 .......... container     SUCCEEDED      1          1        0        0       0       0  
+Reducer 2 ...... container     SUCCEEDED      1          1        0        0       0       0  
+Reducer 3 ...... container     SUCCEEDED      1          1        0        0       0       0  
+----------------------------------------------------------------------------------------------
+VERTICES: 03/03  [==========================>>] 100%  ELAPSED TIME: 5.51 s     
+----------------------------------------------------------------------------------------------
+OK
+ Prof-specialty	4140	1
+ Craft-repair	4099	2
+ Exec-managerial	4066	3
+ Adm-clerical	3770	4
+ Sales	3650	5
+ Other-service	3295	6
+ Machine-op-inspct	2002	7
+ Transport-moving	1597	8
+ Handlers-cleaners	1370	9
+ Farming-fishing	994	10
+ Tech-support	928	11
+ Protective-serv	649	12
+ Priv-house-serv	149	13
+ Armed-Forces	9	14
+Time taken: 6.106 seconds, Fetched: 14 row(s)
+hive> SELECT percentile(age, 0.9) AS percentile_90_age
+    > FROM adult_managed;
+Query ID = hadoop_20260507141504_5e7f8d5f-bb5f-472e-8cef-61ef3d4c8018
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1778157643075_0006)
+
+----------------------------------------------------------------------------------------------
+        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+----------------------------------------------------------------------------------------------
+Map 1 .......... container     SUCCEEDED      1          1        0        0       0       0  
+Reducer 2 ...... container     SUCCEEDED      1          1        0        0       0       0  
+----------------------------------------------------------------------------------------------
+VERTICES: 02/02  [==========================>>] 100%  ELAPSED TIME: 5.68 s     
+----------------------------------------------------------------------------------------------
+OK
+58.0
+Time taken: 6.208 seconds, Fetched: 1 row(s)
+hive> SELECT COUNT(*) AS overworked_low_earners
+    > FROM adult_managed
+    > WHERE hours_per_week > 40
+    > AND TRIM(income) = '<=50K';
+Query ID = hadoop_20260507141528_4d54f351-74b3-4551-9783-5a4b952f0adf
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1778157643075_0006)
+
+----------------------------------------------------------------------------------------------
+        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+----------------------------------------------------------------------------------------------
+Map 1 .......... container     SUCCEEDED      1          1        0        0       0       0  
+Reducer 2 ...... container     SUCCEEDED      1          1        0        0       0       0  
+----------------------------------------------------------------------------------------------
+VERTICES: 02/02  [==========================>>] 100%  ELAPSED TIME: 6.10 s     
+----------------------------------------------------------------------------------------------
+OK
+0
+Time taken: 6.652 seconds, Fetched: 1 row(s)
+hive> SELECT COUNT(*) AS people_above_average_age
+    > FROM adult_managed
+    > WHERE age > (
+    >     SELECT AVG(age)
+    >     FROM adult_managed
+    > );
+FAILED: SemanticException Line 0:-1 Unsupported SubQuery Expression 'age': Only SubQuery expressions that are top level conjuncts are allowed
+hive> SELECT sex,
+    >        income,
+    >        COUNT(*) AS total_people
+    > FROM adult_managed
+    > GROUP BY sex, income
+    > ORDER BY sex, income;
+Query ID = hadoop_20260507141616_6b8eba7a-24af-45e8-8a98-b2c77fb2fd7f
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1778157643075_0006)
+
+----------------------------------------------------------------------------------------------
+        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+----------------------------------------------------------------------------------------------
+Map 1 .......... container     SUCCEEDED      1          1        0        0       0       0  
+Reducer 2 ...... container     SUCCEEDED      1          1        0        0       0       0  
+Reducer 3 ...... container     SUCCEEDED      1          1        0        0       0       0  
+----------------------------------------------------------------------------------------------
+VERTICES: 03/03  [==========================>>] 100%  ELAPSED TIME: 8.04 s     
+----------------------------------------------------------------------------------------------
+OK
+NULL	NULL	1
+ Female	 <=50K	9592
+ Female	 >50K	1179
+ Male	 <=50K	15128
+ Male	 >50K	6662
+Time taken: 8.614 seconds, Fetched: 5 row(s)
+hive> WITH education_age AS (
+    >     SELECT education,
+    >            AVG(age) AS avg_age
+    >     FROM adult_managed
+    >     GROUP BY education
+    > )
+    > 
+    > SELECT education,
+    >        avg_age
+    > FROM education_age
+    > ORDER BY avg_age DESC
+    > LIMIT 3;
+Query ID = hadoop_20260507141640_97fa6319-213e-4e95-8baa-fa691520bbd3
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1778157643075_0006)
+
+----------------------------------------------------------------------------------------------
+        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+----------------------------------------------------------------------------------------------
+Map 1 .......... container     SUCCEEDED      1          1        0        0       0       0  
+Reducer 2 ...... container     SUCCEEDED      1          1        0        0       0       0  
+Reducer 3 ...... container     SUCCEEDED      1          1        0        0       0       0  
+----------------------------------------------------------------------------------------------
+VERTICES: 03/03  [==========================>>] 100%  ELAPSED TIME: 5.02 s     
+----------------------------------------------------------------------------------------------
+OK
+ 7th-8th	48.44582043343653
+ Doctorate	47.70217917675545
+ 1st-4th	46.142857142857146
+Time taken: 5.565 seconds, Fetched: 3 row(s)
+hive> 
+Broadcast message from root@ip-172-31-26-192
+	(unknown) at 14:17 ...
+
+The system is going down for power off NOW!
+Connection to ec2-34-224-85-3.compute-1.amazonaws.com closed by remote host.
+Connection to ec2-34-224-85-3.compute-1.amazonaws.com closed.
+(base) abhi@Abhijeets-MacBook-Air Downloads % 

@@ -1,0 +1,14 @@
+*.jsonl
+*.parquet
+*.dmg
+*.mp4
+*.zip
+*.rar
+
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
+
+*.dmg
+Big Data/Hive/Nasa_logs-Casestudy/access
+Big Data/Hive/Nasa_logs-Casestudy/access

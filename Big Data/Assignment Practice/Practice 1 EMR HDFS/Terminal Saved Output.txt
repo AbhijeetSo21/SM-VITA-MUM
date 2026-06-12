@@ -1,0 +1,221 @@
+(base) abhi@Abhijeets-MacBook-Air Downloads % cd
+(base) abhi@Abhijeets-MacBook-Air ~ % ssh -i ~/Downloads/Abhijeet-Key.pem hadoop@ec2-100-27-208-114.compute-1.amazonaws.com
+The authenticity of host 'ec2-100-27-208-114.compute-1.amazonaws.com (100.27.208.114)' can't be established.
+ED25519 key fingerprint is: SHA256:ELUS4urPCnVPnpbV9aMYT1oGJ1AyvjiSIRP/UnVVsAA
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yyes
+Please type 'yes', 'no' or the fingerprint: yes
+Warning: Permanently added 'ec2-100-27-208-114.compute-1.amazonaws.com' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+
+       __|  __|_  )
+       _|  (     /   Amazon Linux AMI
+      ___|\___|___|
+
+https://aws.amazon.com/amazon-linux-ami/2018.03-release-notes/
+54 package(s) needed for security, out of 80 available
+Run "sudo yum update" to apply all updates.
+                                                                    
+EEEEEEEEEEEEEEEEEEEE MMMMMMMM           MMMMMMMM RRRRRRRRRRRRRRR    
+E::::::::::::::::::E M:::::::M         M:::::::M R::::::::::::::R   
+EE:::::EEEEEEEEE:::E M::::::::M       M::::::::M R:::::RRRRRR:::::R 
+  E::::E       EEEEE M:::::::::M     M:::::::::M RR::::R      R::::R
+  E::::E             M::::::M:::M   M:::M::::::M   R:::R      R::::R
+  E:::::EEEEEEEEEE   M:::::M M:::M M:::M M:::::M   R:::RRRRRR:::::R 
+  E::::::::::::::E   M:::::M  M:::M:::M  M:::::M   R:::::::::::RR   
+  E:::::EEEEEEEEEE   M:::::M   M:::::M   M:::::M   R:::RRRRRR::::R  
+  E::::E             M:::::M    M:::M    M:::::M   R:::R      R::::R
+  E::::E       EEEEE M:::::M     MMM     M:::::M   R:::R      R::::R
+EE:::::EEEEEEEE::::E M:::::M             M:::::M   R:::R      R::::R
+E::::::::::::::::::E M:::::M             M:::::M RR::::R      R::::R
+EEEEEEEEEEEEEEEEEEEE MMMMMMM             MMMMMMM RRRRRRR      RRRRRR
+                                                                    
+[hadoop@ip-172-31-17-121 ~]$ hostname
+ip-172-31-17-121
+[hadoop@ip-172-31-17-121 ~]$ yarn node -list
+26/05/06 00:31:08 INFO client.RMProxy: Connecting to ResourceManager at ip-172-31-17-121.ec2.internal/172.31.17.121:8032
+Total Nodes:1
+         Node-Id	     Node-State	Node-Http-Address	Number-of-Running-Containers
+ip-172-31-23-165.ec2.internal:8041	        RUNNING	ip-172-31-23-165.ec2.internal:8042	                           0
+[hadoop@ip-172-31-17-121 ~]$ Read from remote host ec2-100-27-208-114.compute-1.amazonaws.com: Connection reset by peer
+Connection to ec2-100-27-208-114.compute-1.amazonaws.com closed.
+client_loop: send disconnect: Broken pipe
+(base) abhi@Abhijeets-MacBook-Air ~ % chmod 400 ~/Downloads/Abhijeet-Key.pem 
+(base) abhi@Abhijeets-MacBook-Air ~ % ssh -i ~/Downloads/Abhijeet-Key.pem hadoop@ec2-100-27-208-114.compute-1.amazonaws.com
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Last login: Wed May  6 00:30:50 2026
+
+       __|  __|_  )
+       _|  (     /   Amazon Linux AMI
+      ___|\___|___|
+
+https://aws.amazon.com/amazon-linux-ami/2018.03-release-notes/
+54 package(s) needed for security, out of 80 available
+Run "sudo yum update" to apply all updates.
+                                                                    
+EEEEEEEEEEEEEEEEEEEE MMMMMMMM           MMMMMMMM RRRRRRRRRRRRRRR    
+E::::::::::::::::::E M:::::::M         M:::::::M R::::::::::::::R   
+EE:::::EEEEEEEEE:::E M::::::::M       M::::::::M R:::::RRRRRR:::::R 
+  E::::E       EEEEE M:::::::::M     M:::::::::M RR::::R      R::::R
+  E::::E             M::::::M:::M   M:::M::::::M   R:::R      R::::R
+  E:::::EEEEEEEEEE   M:::::M M:::M M:::M M:::::M   R:::RRRRRR:::::R 
+  E::::::::::::::E   M:::::M  M:::M:::M  M:::::M   R:::::::::::RR   
+  E:::::EEEEEEEEEE   M:::::M   M:::::M   M:::::M   R:::RRRRRR::::R  
+  E::::E             M:::::M    M:::M    M:::::M   R:::R      R::::R
+  E::::E       EEEEE M:::::M     MMM     M:::::M   R:::R      R::::R
+EE:::::EEEEEEEE::::E M:::::M             M:::::M   R:::R      R::::R
+E::::::::::::::::::E M:::::M             M:::::M RR::::R      R::::R
+EEEEEEEEEEEEEEEEEEEE MMMMMMM             MMMMMMM RRRRRRR      RRRRRR
+                                                                    
+[hadoop@ip-172-31-17-121 ~]$ echo "Hello EMR" > sample.txt
+[hadoop@ip-172-31-17-121 ~]$ scp -i ~/Downloads/Abhijeet-Key.pem sample.txt hadoop@ec2-100-27-208-114.compute-1.amazonaws.com
+[hadoop@ip-172-31-17-121 ~]$ ls
+hadoop@ec2-100-27-208-114.compute-1.amazonaws.com  sample.txt
+[hadoop@ip-172-31-17-121 ~]$ Connection to ec2-100-27-208-114.compute-1.amazonaws.com closed by remote host.
+Connection to ec2-100-27-208-114.compute-1.amazonaws.com closed.
+client_loop: send disconnect: Broken pipe
+(base) abhi@Abhijeets-MacBook-Air ~ % nano ~/.ssh/config
+(base) abhi@Abhijeets-MacBook-Air ~ % ssh -i ~/Downloads/Abhijeet-Key.pem hadoop@ec2-100-27-208-114.compute-1.amazonaws.com
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Last login: Wed May  6 00:50:30 2026
+
+       __|  __|_  )
+       _|  (     /   Amazon Linux AMI
+      ___|\___|___|
+
+https://aws.amazon.com/amazon-linux-ami/2018.03-release-notes/
+54 package(s) needed for security, out of 80 available
+Run "sudo yum update" to apply all updates.
+                                                                    
+EEEEEEEEEEEEEEEEEEEE MMMMMMMM           MMMMMMMM RRRRRRRRRRRRRRR    
+E::::::::::::::::::E M:::::::M         M:::::::M R::::::::::::::R   
+EE:::::EEEEEEEEE:::E M::::::::M       M::::::::M R:::::RRRRRR:::::R 
+  E::::E       EEEEE M:::::::::M     M:::::::::M RR::::R      R::::R
+  E::::E             M::::::M:::M   M:::M::::::M   R:::R      R::::R
+  E:::::EEEEEEEEEE   M:::::M M:::M M:::M M:::::M   R:::RRRRRR:::::R 
+  E::::::::::::::E   M:::::M  M:::M:::M  M:::::M   R:::::::::::RR   
+  E:::::EEEEEEEEEE   M:::::M   M:::::M   M:::::M   R:::RRRRRR::::R  
+  E::::E             M:::::M    M:::M    M:::::M   R:::R      R::::R
+  E::::E       EEEEE M:::::M     MMM     M:::::M   R:::R      R::::R
+EE:::::EEEEEEEE::::E M:::::M             M:::::M   R:::R      R::::R
+E::::::::::::::::::E M:::::M             M:::::M RR::::R      R::::R
+EEEEEEEEEEEEEEEEEEEE MMMMMMM             MMMMMMM RRRRRRR      RRRRRR
+                                                                    
+[hadoop@ip-172-31-17-121 ~]$ ls
+hadoop@ec2-100-27-208-114.compute-1.amazonaws.com  sample.txt
+[hadoop@ip-172-31-17-121 ~]$ hdfs dfs -put sample.txt /user/hadoop
+[hadoop@ip-172-31-17-121 ~]$ hdfs dfs -get /user/hadoop/NYSE_Data.txt
+[hadoop@ip-172-31-17-121 ~]$ ls
+hadoop@ec2-100-27-208-114.compute-1.amazonaws.com  NYSE_Data.txt  sample.txt
+[hadoop@ip-172-31-17-121 ~]$ Connection to ec2-100-27-208-114.compute-1.amazonaws.com closed by remote host.
+Connection to ec2-100-27-208-114.compute-1.amazonaws.com closed.
+client_loop: send disconnect: Broken pipe
+(base) abhi@Abhijeets-MacBook-Air ~ % hdfs dfs -mkdir /test
+zsh: command not found: hdfs
+(base) abhi@Abhijeets-MacBook-Air ~ % ssh -i ~/Downloads/Abhijeet-Key.pem hadoop@ec2-100-27-208-114.compute-1.amazonaws.com
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Last login: Wed May  6 01:16:55 2026
+
+       __|  __|_  )
+       _|  (     /   Amazon Linux AMI
+      ___|\___|___|
+
+https://aws.amazon.com/amazon-linux-ami/2018.03-release-notes/
+54 package(s) needed for security, out of 80 available
+Run "sudo yum update" to apply all updates.
+                                                                    
+EEEEEEEEEEEEEEEEEEEE MMMMMMMM           MMMMMMMM RRRRRRRRRRRRRRR    
+E::::::::::::::::::E M:::::::M         M:::::::M R::::::::::::::R   
+EE:::::EEEEEEEEE:::E M::::::::M       M::::::::M R:::::RRRRRR:::::R 
+  E::::E       EEEEE M:::::::::M     M:::::::::M RR::::R      R::::R
+  E::::E             M::::::M:::M   M:::M::::::M   R:::R      R::::R
+  E:::::EEEEEEEEEE   M:::::M M:::M M:::M M:::::M   R:::RRRRRR:::::R 
+  E::::::::::::::E   M:::::M  M:::M:::M  M:::::M   R:::::::::::RR   
+  E:::::EEEEEEEEEE   M:::::M   M:::::M   M:::::M   R:::RRRRRR::::R  
+  E::::E             M:::::M    M:::M    M:::::M   R:::R      R::::R
+  E::::E       EEEEE M:::::M     MMM     M:::::M   R:::R      R::::R
+EE:::::EEEEEEEE::::E M:::::M             M:::::M   R:::R      R::::R
+E::::::::::::::::::E M:::::M             M:::::M RR::::R      R::::R
+EEEEEEEEEEEEEEEEEEEE MMMMMMM             MMMMMMM RRRRRRR      RRRRRR
+                                                                    
+[hadoop@ip-172-31-17-121 ~]$ ls
+hadoop@ec2-100-27-208-114.compute-1.amazonaws.com  NYSE_Data.txt  sample.txt
+[hadoop@ip-172-31-17-121 ~]$ hdfs dfs -mkdir /test
+[hadoop@ip-172-31-17-121 ~]$ hdfs dfs -ls /
+Found 5 items
+drwxr-xr-x   - hdfs   hadoop          0 2026-05-06 00:22 /apps
+drwxr-xr-x   - hadoop hadoop          0 2026-05-06 01:18 /test
+drwxrwxrwt   - hdfs   hadoop          0 2026-05-06 00:24 /tmp
+drwxr-xr-x   - hdfs   hadoop          0 2026-05-06 00:37 /user
+drwxr-xr-x   - hdfs   hadoop          0 2026-05-06 00:21 /var
+[hadoop@ip-172-31-17-121 ~]$ hdfs dfs -put sample.txt /test/
+[hadoop@ip-172-31-17-121 ~]$ hdfs dfs -ls /test
+Found 1 items
+-rw-r--r--   1 hadoop hadoop         10 2026-05-06 01:23 /test/sample.txt
+[hadoop@ip-172-31-17-121 ~]$ Connection to ec2-100-27-208-114.compute-1.amazonaws.com closed by remote host.
+Connection to ec2-100-27-208-114.compute-1.amazonaws.com closed.
+client_loop: send disconnect: Broken pipe
+(base) abhi@Abhijeets-MacBook-Air ~ % hdfs dfs -mkdir /test/test1
+zsh: command not found: hdfs
+(base) abhi@Abhijeets-MacBook-Air ~ % ssh -i ~/Downloads/Abhijeet-Key.pem hadoop@ec2-100-27-208-114.compute-1.amazonaws.com
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Last login: Wed May  6 01:17:32 2026 from 152.58.47.184
+
+       __|  __|_  )
+       _|  (     /   Amazon Linux AMI
+      ___|\___|___|
+
+https://aws.amazon.com/amazon-linux-ami/2018.03-release-notes/
+54 package(s) needed for security, out of 80 available
+Run "sudo yum update" to apply all updates.
+                                                                    
+EEEEEEEEEEEEEEEEEEEE MMMMMMMM           MMMMMMMM RRRRRRRRRRRRRRR    
+E::::::::::::::::::E M:::::::M         M:::::::M R::::::::::::::R   
+EE:::::EEEEEEEEE:::E M::::::::M       M::::::::M R:::::RRRRRR:::::R 
+  E::::E       EEEEE M:::::::::M     M:::::::::M RR::::R      R::::R
+  E::::E             M::::::M:::M   M:::M::::::M   R:::R      R::::R
+  E:::::EEEEEEEEEE   M:::::M M:::M M:::M M:::::M   R:::RRRRRR:::::R 
+  E::::::::::::::E   M:::::M  M:::M:::M  M:::::M   R:::::::::::RR   
+  E:::::EEEEEEEEEE   M:::::M   M:::::M   M:::::M   R:::RRRRRR::::R  
+  E::::E             M:::::M    M:::M    M:::::M   R:::R      R::::R
+  E::::E       EEEEE M:::::M     MMM     M:::::M   R:::R      R::::R
+EE:::::EEEEEEEE::::E M:::::M             M:::::M   R:::R      R::::R
+E::::::::::::::::::E M:::::M             M:::::M RR::::R      R::::R
+EEEEEEEEEEEEEEEEEEEE MMMMMMM             MMMMMMM RRRRRRR      RRRRRR
+                                                                    
+[hadoop@ip-172-31-17-121 ~]$ hdfs dfs -mkdir /test/test1
+[hadoop@ip-172-31-17-121 ~]$ hdfs dfs -mkdir /test/test2
+[hadoop@ip-172-31-17-121 ~]$ hdfs dfs -mkdir /test/test3
+[hadoop@ip-172-31-17-121 ~]$ hdfs dfs -ls /test
+Found 4 items
+-rw-r--r--   1 hadoop hadoop         10 2026-05-06 01:23 /test/sample.txt
+drwxr-xr-x   - hadoop hadoop          0 2026-05-06 01:33 /test/test1
+drwxr-xr-x   - hadoop hadoop          0 2026-05-06 01:33 /test/test2
+drwxr-xr-x   - hadoop hadoop          0 2026-05-06 01:33 /test/test3
+[hadoop@ip-172-31-17-121 ~]$ hdfs dfs -cp /test/sample.txt /user/abhijeetso21/new_test
+[hadoop@ip-172-31-17-121 ~]$ hdfs dfs -ls /user/abhijeetso21/new_test/
+Found 2 items
+-rw-r--r--   1 abhijeetso21 abhijeetso21       1068 2026-05-06 01:31 /user/abhijeetso21/new_test/analytics_20_india.txt
+-rw-r--r--   1 hadoop       abhijeetso21         10 2026-05-06 01:37 /user/abhijeetso21/new_test/sample.txt
+[hadoop@ip-172-31-17-121 ~]$ hdfs dfs -rm /user/abhijeetso21/sample.txt
+rm: `/user/abhijeetso21/sample.txt': No such file or directory
+[hadoop@ip-172-31-17-121 ~]$ hdfs dfs -rm /user/abhijeetso21/new_test/sample.txt
+Deleted /user/abhijeetso21/new_test/sample.txt
+[hadoop@ip-172-31-17-121 ~]$ hdfs dfs -ls /user/abhijeetso21/new_test/
+Found 1 items
+-rw-r--r--   1 abhijeetso21 abhijeetso21       1068 2026-05-06 01:31 /user/abhijeetso21/new_test/analytics_20_india.txt
+[hadoop@ip-172-31-17-121 ~]$ hdfs dfs -rm -r /test
+Deleted /test
+[hadoop@ip-172-31-17-121 ~]$ hdfs dfs -rm -r /user/abhijeetso21/new_test
+Deleted /user/abhijeetso21/new_test
+[hadoop@ip-172-31-17-121 ~]$ 

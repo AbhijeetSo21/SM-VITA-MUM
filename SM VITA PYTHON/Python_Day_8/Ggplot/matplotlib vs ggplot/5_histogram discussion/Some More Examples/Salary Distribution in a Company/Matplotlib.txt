@@ -1,0 +1,10 @@
+import matplotlib.pyplot as plt
+import numpy as np
+
+salaries = np.random.normal(50000, 12000, 300)  # mean=50k, std=12k
+
+plt.hist(salaries, bins=12, color='lightcoral', edgecolor='black')
+plt.title("Salary Distribution in Company")
+plt.xlabel("Salary (₹)")
+plt.ylabel("Number of Employees")
+plt.show()

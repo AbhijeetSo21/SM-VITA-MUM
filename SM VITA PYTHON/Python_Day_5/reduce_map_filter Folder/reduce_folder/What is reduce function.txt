@@ -1,0 +1,8 @@
+What is reduce() in Python?
+
+reduce() is used to combine all elements of a list into a single value.
+
+
+It takes values one by one from iterable and keeps accumulating(gathering) a result.
+
+reduce() always returns one single value

@@ -1,0 +1,6 @@
+# pip install playsound
+# copy mp3 file inside current working directory
+
+from playsound import playsound
+
+playsound("Roop.mp3")

@@ -1,0 +1,24 @@
+	return Execution Flow
+
+Function Call
+     ↓
+Function Starts
+     ↓
+All values created in memory
+     ↓
+return executes
+     ↓
+Value returned to caller
+     ↓
+Function ENDS 
+
+
+Visual Understanding
+
+get_numbers()
+     ↓
+[1, 2, 3]  (complete list created)
+     ↓
+return
+     ↓
+Function finished 

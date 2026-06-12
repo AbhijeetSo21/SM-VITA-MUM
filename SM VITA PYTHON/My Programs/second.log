@@ -1,0 +1,3 @@
+2026-04-09 12:19:37,001 - DEBUG - Debug message written to file
+2026-04-09 12:19:37,001 - WARNING - Warning message written to file
+2026-04-09 12:19:37,001 - ERROR - Error message written to file

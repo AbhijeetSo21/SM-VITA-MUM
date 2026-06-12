@@ -1,0 +1,179 @@
+First make sure that yellow.csv file is uploaded in Gateway
+
+To connect to hive, first type beeline
+
+In the beeline prompt, type the following command
+
+!connect jdbc:hive2://m02.itversity.com:10000/;auth=noSasl
+
+Enter your username and password
+
+After connecting to server, type 
+
+set hive.metastore.warehouse.dir=/user/<your username>/warehouse;
+
+create database raghu;
+
+use raghu;
+
+CREATE TABLE IF NOT EXISTS taxidata
+(vendor_id string, pickup_datetime string,
+dropoff_datetime string, passenger_count int, trip_distance DOUBLE,
+pickup_longitude DOUBLE, pickup_latitude DOUBLE, rate_code int,
+store_and_fwd_flag string, dropoff_longitude DOUBLE, dropoff_latitude
+DOUBLE,
+payment_type string, fare_amount DOUBLE, extra DOUBLE,
+mta_tax DOUBLE, tip_amount DOUBLE, tolls_amount DOUBLE,
+total_amount DOUBLE, trip_time_in_secs int )
+ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' STORED as TEXTFILE
+TBLPROPERTIES ("skip.header.line.count"="1");
+
+In a linux prompt run the following commands
+
+hdfs dfs -mkdir NewYork
+
+hdfs dfs -put yellow.csv NewYork
+
+In Hive terminal, run following commands
+
+load data inpath '/user/itv001895/NewYork/yellow.csv' into table taxidata;
+
+Run the queries in PDF
+
+After that, check out what is inside /user/<your username>/warehouse location in Hadoop
+
+Now, try to load the same file agin to the same table. 
+
+In a linux terminal, type
+
+hdfs dfs -put yellow.csv /user/<username>/NewYork
+
+After that check the warehouse directory again.
+
+describe formatted taxidata;
+
+Create a table mentioning your own location for the data
+
+CREATE EXTERNAL TABLE IF NOT EXISTS taxidata_myloc
+(vendor_id string, pickup_datetime string,
+dropoff_datetime string, passenger_count int, trip_distance DOUBLE,
+pickup_longitude DOUBLE, pickup_latitude DOUBLE, rate_code int,
+store_and_fwd_flag string, dropoff_longitude DOUBLE, dropoff_latitude
+DOUBLE,
+payment_type string, fare_amount DOUBLE, extra DOUBLE,
+mta_tax DOUBLE, tip_amount DOUBLE, tolls_amount DOUBLE,
+total_amount DOUBLE, trip_time_in_secs int )
+ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' 
+LOCATION '/user/hadoop/mytaxi';
+
+In linux terminal
+
+hdfs dfs -put yellow.csv mydir
+
+In hive terminal
+
+select * from taxidata_100 limit 10.
+
+
+
+CREATE EXTERNAL TABLE IF NOT EXISTS taxidata_s3
+(vendor_id string, pickup_datetime string,
+dropoff_datetime string, passenger_count int, trip_distance DOUBLE,
+pickup_longitude DOUBLE, pickup_latitude DOUBLE, rate_code int,
+store_and_fwd_flag string, dropoff_longitude DOUBLE, dropoff_latitude
+DOUBLE,
+payment_type string, fare_amount DOUBLE, extra DOUBLE,
+mta_tax DOUBLE, tip_amount DOUBLE, tolls_amount DOUBLE,
+total_amount DOUBLE, trip_time_in_secs int )
+ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' 
+LOCATION 's3://vita-number-ninjas-2025/data/';
+
+
+CREATE TABLE IF NOT EXISTS taxidatamyloc
+(vendor_id string, pickup_datetime string,
+dropoff_datetime string, passenger_count int, trip_distance DOUBLE,
+pickup_longitude DOUBLE, pickup_latitude DOUBLE, rate_code int,
+store_and_fwd_flag string, dropoff_longitude DOUBLE, dropoff_latitude
+DOUBLE,
+payment_type string, fare_amount DOUBLE, extra DOUBLE,
+mta_tax DOUBLE, tip_amount DOUBLE, tolls_amount DOUBLE,
+total_amount DOUBLE, trip_time_in_secs int )
+ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' 
+LOCATION '/user/hadoop/data';
+
+mongodb+srv://raghu:hadoop@123@vitacluster.6ipfk42.mongodb.net/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+select payment_type,avg(fare_amount) as average_fare,avg(tip_amount) as average_tip,
+avg(mta_tax) as average_tax
+from taxidatagroup by payment_type;
+
+
+
+There are two type of tables in Hive
+
+1. Managed table / Internal table (Default)
+2. External table
+
+CREATE EXTERNAL TABLE IF NOT EXISTS taxidata_ext
+(vendor_id string, pickup_datetime string,
+dropoff_datetime string, passenger_count int, trip_distance DOUBLE,
+pickup_longitude DOUBLE, pickup_latitude DOUBLE, rate_code int,
+store_and_fwd_flag string, dropoff_longitude DOUBLE, dropoff_latitude
+DOUBLE,
+payment_type string, fare_amount DOUBLE, extra DOUBLE,
+mta_tax DOUBLE, tip_amount DOUBLE, tolls_amount DOUBLE,
+total_amount DOUBLE, trip_time_in_secs int )
+ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' 
+LOCATION '/user/hadoop/external_dir';
+
+
+Hive Server
+
+Beeline
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

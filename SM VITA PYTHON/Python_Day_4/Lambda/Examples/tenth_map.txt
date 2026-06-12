@@ -1,0 +1,19 @@
+"""
+map() applies a function (like lambda) 
+to each element of a sequence and 
+returns a new iterable.
+"""
+
+numbers = [1, 2, 3, 4, 5]
+
+result = list(map(lambda x: x*x, numbers))
+
+print(result)
+
+"""
+map(lambda x: x*x, numbers)
+
+map applies given lambda on
+each element of "numbers"
+
+"""

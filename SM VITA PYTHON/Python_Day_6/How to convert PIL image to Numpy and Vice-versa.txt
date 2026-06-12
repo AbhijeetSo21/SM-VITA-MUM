@@ -1,0 +1,28 @@
+"""
+PIL is used to load and display images,
+while NumPy is used to convert images
+into numerical arrays so we can perform
+computations.
+This is widely used in machine learning,
+computer vision, and image processing applications.”
+
+Any system that ‘understands images’
+(AI, vision, medical, security) uses
+NumPy-style arrays for pixel processing.
+
+"""
+
+from PIL import Image
+import numpy as np
+
+# Step 1: Open an image using PIL
+image = Image.open("3_idiots.jpg")  # Replace with your image file
+#image.show()  # Display the original image
+
+# Step 2: Convert PIL Image to NumPy array
+image_array = np.array(image)
+print("NumPy array representation of the image:\n", image_array)
+
+# Step 3: Convert NumPy array back to PIL Image
+image_from_array = Image.fromarray(image_array)
+image_from_array.show()  # Display the reconstructed image

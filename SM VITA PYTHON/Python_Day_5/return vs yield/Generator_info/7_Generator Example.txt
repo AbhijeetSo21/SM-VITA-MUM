@@ -1,0 +1,15 @@
+def returnOdds(val):    # generator function
+    print("inside generator function")
+    for i in range(1, val+1):
+        if i % 2 != 0:
+            print("before yield")
+            yield i
+            print("after yield")
+
+
+
+mygen=returnOdds(20)
+print(type(mygen))
+
+for i in mygen:
+    print(i)

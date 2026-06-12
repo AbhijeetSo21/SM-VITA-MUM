@@ -1,0 +1,46 @@
+# import regular expression library
+import re
+
+# URL string to extract different parts
+myurl = "https://imsports.rediff.com:8080/score/in_asa_1083661.html"
+
+# -----------------------------
+# Protocol Extraction
+# (\w+)  → matches word characters (http, https, ftp etc.)
+# ://    → matches literal ://
+# So it extracts "https"
+protocol = re.findall('(\w+)://', myurl)
+print("Protocol is\t", protocol)
+
+# -----------------------------
+# Hostname Extraction
+# ://        → skip protocol part
+# ([\w\.]+)  → match letters, digits and dots (domain name)
+# [\w\.]+ means any combination of letters, digits, underscore, and dots.
+# So it extracts "imsports.rediff.com"
+hostname = re.findall('://([\w\.]+)', myurl)
+print("Hostname is\t", hostname)
+
+# -----------------------------
+# Port Number Extraction
+# :(\d+) → colon followed by one or more digits
+# So it extracts "8080"
+portno = re.findall(':(\d+)', myurl)
+print("Port no. is\t", portno)
+
+# -----------------------------
+# Path Extraction
+# /(\w+)/ → word characters between two slashes
+# So it extracts "score"
+path = re.findall('/(\w+)/', myurl)
+print("Path is\t", path)
+
+# -----------------------------
+# $ means end of string
+# (\w+\.\w+) → filename with extension (example: file.html)
+# $ → match only if it appears at the END of the string
+# If a pattern like name.extension appears at the end of the string, 
+# we treat it as a filename.
+# So it extracts "in_asa_1083661.html"
+filename = re.findall('(\w+\.\w+)$', myurl)
+print("filename is\t", filename)

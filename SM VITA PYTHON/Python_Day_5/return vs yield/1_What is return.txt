@@ -1,0 +1,19 @@
+return sends a value and ends the function completely
+
+ Example
+
+def get_numbers():
+    return [1, 2, 3]
+
+print(get_numbers())
+
+ Output:
+
+[1, 2, 3]
+
+ How it works internally?
+
+Function starts
+Creates full list [1,2,3] in memory
+return sends it back
+Function ends (dies) 

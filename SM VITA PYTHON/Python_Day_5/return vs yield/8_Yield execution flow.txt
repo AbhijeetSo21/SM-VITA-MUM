@@ -1,0 +1,34 @@
+	yield execution flow
+
+
+Function Call
+     ↓
+Returns GENERATOR (no execution yet)
+     ↓
+Loop / next() starts execution
+     ↓
+Runs till first yield → returns value
+     ↓
+PAUSES ⏸
+     ↓
+Resumes → next yield → returns value
+     ↓
+PAUSES ⏸
+     ↓
+Continues until done
+
+
+
+Visual Step-by-Step
+
+get_numbers()  → returns generator
+
+Iteration starts:
+     ↓
+yield 1 → return 1 → pause ⏸
+     ↓
+yield 2 → return 2 → pause ⏸
+     ↓
+yield 3 → return 3 → pause ⏸
+     ↓
+Function ends 

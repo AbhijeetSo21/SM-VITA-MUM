@@ -1,0 +1,5 @@
+mydict={'a':100,'b':200,'c':300}
+print(mydict)
+print(*mydict)
+print(*mydict.values())
+print(*mydict.items())

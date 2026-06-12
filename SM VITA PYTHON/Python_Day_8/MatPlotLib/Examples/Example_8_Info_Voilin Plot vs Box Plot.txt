@@ -1,0 +1,79 @@
+from matplotlib import pyplot as py
+"""
+Not Concentrated (Spread Data):
+[90, 95, 100, 105, 110]
+
+ Here:
+
+Values are far apart
+Large range
+
+ So:
+ Data is spread out, not concentrated
+"""
+
+data1 = [90, 95, 100, 105, 110]  # spread
+
+"""
+“Concentrated” means most of the data values 
+are very close to each other (around a particular value).
+
+[99, 100, 100, 100, 101]
+
+ Here:
+
+Most values are around 100
+Very little variation
+
+ So we say:
+     Data is concentrated around 100
+"""
+
+data2 = [99, 100, 100, 100, 101] # concentrated
+
+data = [data1, data2]
+
+vp = py.violinplot(data, showmedians=True)
+
+# Add borders for clarity
+for body in vp['bodies']:
+    body.set_edgecolor('black')
+    body.set_linewidth(1.5)
+
+py.xticks([1, 2], ['Spread Data', 'Concentrated Data'])
+py.title("Violin vs Box Plot Understanding")
+py.grid(True)
+py.show()
+
+
+
+from matplotlib import pyplot as py
+
+# Spread Data
+data1 = [90, 95, 100, 105, 110]
+
+# Concentrated Data
+data2 = [99, 100, 100, 100, 101]
+
+data = [data1, data2]
+
+# Create box plot
+bp = py.boxplot(data, widths=0.5)
+
+# Optional: make borders darker for visibility
+for box in bp['boxes']:
+    box.set(color='black', linewidth=1.5)
+
+for median in bp['medians']:
+    median.set(color='red', linewidth=2)
+
+# Labels
+py.xticks([1, 2], ['Spread Data', 'Concentrated Data'])
+py.title("Box Plot Comparison")
+py.ylabel("Values")
+py.grid(True)
+
+py.show()
+
+
+

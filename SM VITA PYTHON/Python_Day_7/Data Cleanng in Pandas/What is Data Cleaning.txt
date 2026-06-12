@@ -1,0 +1,11 @@
+Data Cleaning means
+
+ Fixing problems in data
+	Removing errors 
+	Handling missing values 
+	Correcting formats 
+
+Goal: Make data accurate & usable
+
+Cleaning = Fix the data
+

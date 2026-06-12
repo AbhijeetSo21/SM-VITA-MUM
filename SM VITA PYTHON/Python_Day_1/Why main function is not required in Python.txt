@@ -1,0 +1,34 @@
+In Python, main function is not required because the Python interpreter executes from the top of the file unless a specific function is defined with the keyword "def".
+
+e.g.
+
+
+print("first")
+print("second")
+print("third")
+def disp():
+    print("disp 1")
+    print("disp 2")
+    print("disp 3")
+print("fourth")
+print("fifth")
+
+
+o/p
+
+first
+second
+third
+fourth
+fifth
+
+
+1) Python executes statements line by line (top to bottom).
+
+2) def disp() only defines the function, it does NOT execute it.
+
+3) Since disp() is not called , its code does not run.
+
+Summary:
+
+Python does not require a main function because the interpreter executes code line by line from top to bottom. Functions are executed only when called, not when defined.

@@ -1,0 +1,18 @@
+
+var1 = 5
+print(var1)
+print(type(var1))
+
+# convert normal number i.e. 5  to complex
+
+var2 = complex(var1)
+print(var2)   #  (5+0j)
+print(type(var2))   #  <class 'complex'>
+
+
+# pass 2 parameters in order to convert normal number to complex number
+
+var3= 9
+var4= complex(var1,var3)
+print(var4)    # (5+9j)
+print(type(var4))

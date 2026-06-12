@@ -1,0 +1,29 @@
+What is the Python REPL?
+
+REPL is the interactive Python environment where we can write and execute code line by line.
+
+Full Form
+
+	 REPL = Read → Evaluate → Print → Loop
+
+	 How it works
+
+Read  -- takes your input
+
+Evaluate  --  runs the code
+
+Print --  shows the result
+
+Loop --  waits for next input
+
+
+e.g
+
+
+>>> 5 + 3
+8
+>>> print("Hello")
+Hello
+>>> 10 / 2
+5.0
+

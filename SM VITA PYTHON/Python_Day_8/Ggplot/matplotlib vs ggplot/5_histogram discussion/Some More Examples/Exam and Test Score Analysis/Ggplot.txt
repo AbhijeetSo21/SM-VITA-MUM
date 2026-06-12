@@ -1,0 +1,22 @@
+"""
+Shows how many students scored within each score range (e.g., 50–60, 60–70).
+
+Uses geom_histogram() to show how exam scores are spread across ranges.
+
+"""
+import pandas as pd
+import numpy as np
+from plotnine import ggplot, aes, geom_histogram, labs, theme_minimal
+
+# Sample exam scores
+scores = np.random.normal(65, 10, 200)   # mean=65, std=10, 200 students
+# Same data
+df = pd.DataFrame({"Score": np.random.normal(65, 10, 200)})
+
+plt=(
+    ggplot(df, aes(x="Score"))
+    + geom_histogram(binwidth=5, fill="lightgreen", color="black")
+    + labs(title="Exam Score Distribution", x="Score", y="Number of Students")
+    + theme_minimal()
+)
+plt.show()

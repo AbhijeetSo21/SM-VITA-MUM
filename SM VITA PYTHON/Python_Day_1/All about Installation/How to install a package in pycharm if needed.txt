@@ -1,0 +1,14 @@
+File
+	settings
+		project <your projectname>
+			python interpreter
+
+right side you can see the name of interpreter and packages installed.
+
+if you want to install any package
+	click on "+" sign
+		in the search bar type the name of package e.g. "pandas"
+
+at the bottom of the window you will see option "install"
+
+click it and make sure that the package gets installed successfully.

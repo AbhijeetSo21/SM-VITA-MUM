@@ -1,0 +1,36 @@
+"""
+
+int(1000)
+
+ Here, 1000 is already an integer
+
+y = int(1000)
+
+ Python says:
+
+“This is already an int, no need to create a new object”
+
+ So it may reuse the existing object
+ This is an optimization
+
+
+int("1000")
+y = int("1000")
+
+ Here, input is a string
+
+    Python must:
+
+Parse the string
+
+Convert it into integer
+
+     So:
+ New object is created
+"""
+
+x=1000
+#y = int(1000)  # same object
+y = int("1000")   # forces creation of a new object
+print(x==y)   # True
+print(x is y) # False

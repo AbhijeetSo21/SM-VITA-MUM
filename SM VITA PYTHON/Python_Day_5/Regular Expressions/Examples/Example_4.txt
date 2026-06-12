@@ -1,0 +1,49 @@
+"""
+Email Validation using Regular Expression
+
+Pattern:
+r'^[\w\.-]+@[a-zA-Z0-9-]+(\.[a-zA-Z]{2,})+$'
+
+Explanation:
+
+^ 
+→ Start of the string
+
+[\w\.-]+ 
+→ Username part (letters, digits, underscore, dot, hyphen)
+
+@ 
+→ Must contain @ symbol
+
+[a-zA-Z0-9-]+ 
+→ Domain name
+
+(\.[a-zA-Z]{2,})+ 
+→ One or more domain extensions [ at least 2 letters (no upper limit)]
+→ Example: .com, .co.uk, .org
+
+here (\.[a-zA-Z]{2,})+   if we don't give +  , .co.uk will not be valid email id.  +  means one more  i.e.   .com  or .org  or even  .co.uk
+
+$ 
+→ End of the string
+
+NOTE:
+This supports emails like:
+→ abc@gmail.com
+→ user.name@domain.com
+→ name@example.co.uk
+"""
+
+import re
+
+email_pattern = r'^[\w\.-]+@[a-zA-Z0-9-]+(\.[a-zA-Z]{2,})+$'
+
+emails = [
+    'nitin.javastudent@gmail.com',
+    'Guido.russom@example.co.uk',
+    '123@python.com',
+    'python.masters'
+]
+
+for email in emails:
+    print(email, "→", re.match(email_pattern, email) is not None)

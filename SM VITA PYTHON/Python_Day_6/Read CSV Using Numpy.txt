@@ -1,0 +1,28 @@
+"""
+We rarely use NumPy directly to read CSV
+in business applications.
+It is mainly used when working with
+pure numerical data and
+high-performance computations,
+whereas Pandas is preferred for
+real-world data analysis.”
+
+"""
+
+import numpy as np
+data = np.genfromtxt('Book1.csv', delimiter=',', dtype=str, skip_header=1)
+
+# Print the array
+print("Data stored in NumPy array:\n", data)
+
+"""
+1.	np.genfromtxt() → Reads data from a text file 
+(like CSV).
+2.	delimiter=',' → Specifies that values are 
+separated by commas.
+3.	dtype=str → Reads all data as strings 
+(useful if the CSV has mixed types).
+4.	skip_header=1 → Skips the first row (header) 
+in the CSV.
+
+"""

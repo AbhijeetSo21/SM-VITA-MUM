@@ -1,0 +1,16 @@
+import pandas as pd
+
+data = {
+    "Name": [" Alice", "BOB", "charlie ", "david", "EVE"],
+    "Age": [25, 200, 30, 22, None],
+    "Email": ["alice@gmail.com", "bobgmail.com", "charlie@gmail", None, "eve@gmail.com"],
+    "Salary": ["50000", "60000", "not available", "45000", "70000"],
+    "Join_Date": ["2022-01-01", "01-02-2022", "March 3 2022", "2022/04/01", None]
+}
+
+df = pd.DataFrame(data)
+print(df)
+
+df['Name'] = df['Name'].str.title()
+print("After changing the case of names\n")
+print(df)

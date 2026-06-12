@@ -1,0 +1,67 @@
+How can we create private and protected members in Python?
+
+ans:-
+
+You create private members by prefixing the member name with two leading underscores (__).
+
+You create protected members by prefixing the member name with a single leading underscore (_).
+
+
+
+class A:
+    def __init__(self,a,b,c):
+        self.a=a    # public
+        self.__b=b  # private
+        self._c=c   # protected
+
+ref1=A(10,20,30)
+print(ref1.a)
+# print(ref1.b) # AttributeError: 'A' object has no attribute 'b'
+# print(ref1.c) # AttributeError: 'A' object has no attribute 'c'
+print(ref1._A__b)  # now it's possible
+print(ref1._c)    #  # now it's possible
+
+
+Python does not enforce true private access.
+Private members use name mangling to avoid accidental access and naming conflicts, not to provide strict security.
+
+What is Name Mangling in Python?
+
+Name mangling is a mechanism where Python internally changes the name of a variable when it starts with double underscores (__).
+
+e.g.
+
+class A:
+    def __init__(self):
+        self.__x = 10
+
+Python internally converts:
+
+__x  →  _A__x
+
+
+Why does Python do this?
+
+To avoid accidental access
+To prevent name conflicts in inheritance
+
+e.g.
+
+Avoids name conflict in inheritance
+
+class Parent:
+    def __init__(self):
+        self.__x = 10
+
+class Child(Parent):
+    def __init__(self):
+        super().__init__()
+        self.__x = 20
+
+Now internally:
+
+Parent → _Parent__x
+Child  → _Child__x
+
+Both variables exist separately
+	 No conflict

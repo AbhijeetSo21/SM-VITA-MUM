@@ -1,0 +1,15 @@
+"""
+Shows how many students scored within each score range (e.g., 50–60, 60–70).
+"""
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Sample exam scores
+scores = np.random.normal(65, 10, 200)   # mean=65, std=10, 200 students
+
+plt.hist(scores, bins=10, color='skyblue', edgecolor='black')
+plt.title("Exam Score Distribution")
+plt.xlabel("Score")
+plt.ylabel("Number of Students")
+plt.show()

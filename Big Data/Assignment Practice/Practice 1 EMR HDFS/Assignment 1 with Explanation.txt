@@ -1,0 +1,180 @@
+Assignment 1
+Commands of Hadoop 
+
+
+
+
+(base) abhi@Abhijeets-MacBook-Air ~ %
+
+1. chmod 400 Abhijeet-Key.pem
+
+eg. chmod 400 ~/Downloads/Abhijeet-Key.pem
+
+Connecting EMR using terminal through SSH command 
+Fix permissions (VERY IMPORTANT in Mac/Linux)
+macOS blocks SSH if key is too open
+This makes it read-only (secure)
+
+
+
+
+
+(base) abhi@Abhijeets-MacBook-Air ~ %
+
+2. ssh -i Abhijeet-Key.pem hadoop@<Primary node public DNS>
+
+eg. ssh -i ~/Downloads/Abhijeet-Key.pem hadoop@ec2-13-222-156-30.compute-1.amazonaws.com
+
+Primary Node = Master Node
+
+Make sure you are in the directory where pem key is there for eg. my pem is in Downloads (cd ~/Downloads and check with "ls")
+Make sure that in security groups for Master Node You added a rule to allow You to access Master node from SSH
+
+
+
+
+Now You are in Master Node (Note : It has local storage so if we put f)
+[hadoop@ip-172-31-17-121 ~]$
+
+3. Check Hostname and Number of Nodes or status
+
+hostname		# eg. Output ip-172-31-17-121
+
+yarn node -list		 
+yarn node -list -states RUNNING		# To see only running nodes
+
+You use the following command to:
+Check whether worker nodes are alive
+Verify EMR/Hadoop cluster health
+Debug missing nodes
+See workload distribution
+Check if NodeManagers registered successfully
+
+
+4. 
+
+echo "Hello EMR" > sample.txt
+
+or 
+
+scp -i ~/Downloads/Abhijeet-Key.pem sample.txt hadoop@ec2-100-27-208-114.compute-1.amazonaws.com
+
+This command creates a file named sample.txt and writes the text "Hello EMR" into it. The echo command prints the text, while the > symbol is a redirection operator that sends the output into the file instead of displaying it on the terminal. If sample.txt already exists, its previous content gets overwritten.
+
+But sample.txt is in local machine of Master Node to 
+
+5. If file is in laptops Downloads then
+
+(base) abhi@Abhijeets-MacBook-Air Downloads % 
+
+scp -i Abhijeet-Key.pem adult.data.txt hadoop@ec2-34-224-85-3.compute-1.amazonaws.com:/home/hadoop/
+
+ls
+
+This command securely copies the file sample.txt from your local machine to a remote EC2/EMR machine using SCP (Secure Copy Protocol) over SSH. The -i option specifies the private key file (Abhijeet-Key.pem) used for authentication, sample.txt is the file being transferred, and hadoop@ec2-100-27-208-114.compute-1.amazonaws.com specifies the remote server and user (hadoop) where the file will be uploaded. By default, the file gets copied to the home directory of the hadoop user on the remote machine.
+
+
+6. 
+
+The above command(5):
+does not directly push the file to HDFS. It only copies sample.txt from your local machine to the remote EMR/EC2 machine using SSH authentication. After the file reaches the EMR node (usually in the hadoop user’s home directory), you then use an HDFS command like:
+
+hdfs dfs -put sample.txt /user/hadoop/
+
+to upload the file from the EMR machine into HDFS.
+This command uploads the local file sample.txt from the current directory of the EMR/Linux machine into HDFS (Hadoop Distributed File System). The hdfs dfs -put command copies the file from the local filesystem to the HDFS path /user/hadoop, making the file distributed and accessible across the Hadoop cluster for processing by tools like Hive, Spark, or MapReduce.
+
+
+7. Now I have Uploaded a .txt file directly to /user/hadoop/ using Hue
+
+hdfs dfs -get /user/hadoop/NYSE_Data.txt
+
+
+This command copies the file NYSE_Data.txt from HDFS (/user/hadoop/) to the local filesystem of the machine where you are running the command (for example, your EMR master node). Since no destination path is provided, Hadoop downloads the file into the current working directory with the same filename. So it is the opposite of hdfs dfs -put — instead of uploading to HDFS, it retrieves the file from HDFS to local storage.
+
+
+8. [hadoop@ip-172-31-17-121 ~]$ ls
+hadoop@ec2-100-27-208-114.compute-1.amazonaws.com  NYSE_Data.txt  sample.txt
+
+
+9. 
+
+hdfs dfs -mkdir /test
+
+This command creates a new directory named /test inside HDFS (Hadoop Distributed File System). The directory is created at the root level of HDFS and can later be used to store files or subdirectories for Hadoop, Spark, Hive, or MapReduce operations.
+
+hdfs dfs -ls /
+
+This command lists all files and directories present in the root (/) directory of HDFS. It shows details such as permissions, owner, size, and directory/file names, helping you see the top-level structure of the HDFS filesystem.
+
+Found 5 items
+drwxr-xr-x   - hdfs   hadoop          0 2026-05-06 00:22 /apps
+drwxr-xr-x   - hadoop hadoop          0 2026-05-06 01:18 /test
+drwxrwxrwt   - hdfs   hadoop          0 2026-05-06 00:24 /tmp
+drwxr-xr-x   - hdfs   hadoop          0 2026-05-06 00:37 /user
+drwxr-xr-x   - hdfs   hadoop          0 2026-05-06 00:21 /var
+
+
+
+10. 
+
+hdfs dfs -put sample.txt /test/
+
+This command uploads sample.txt from the local filesystem of the machine where the command is being executed, not from HDFS /user/hadoop. Hadoop treats sample.txt here as a local file path. If you wanted to move a file already present inside HDFS (for example from /user/hadoop/sample.txt to /test/), you would use an HDFS-to-HDFS command like:
+hdfs dfs -mv /user/hadoop/sample.txt /test/
+
+hdfs dfs -ls /test
+
+This command lists all files and directories present inside the HDFS directory /test. It helps verify whether sample.txt was successfully uploaded and shows details like permissions, owner, size, and file name.
+
+
+11. 
+
+hdfs dfs -mkdir /test/test1
+hdfs dfs -mkdir /test/test2
+hdfs dfs -mkdir /test/test3
+hdfs dfs -ls /test
+
+
+12. Now i created directory directly in /user/abhijeetso21/new_test using Hue also this analytics_20_india.txt is uploaded directly
+
+hdfs dfs -cp /test/sample.txt /user/abhijeetso21/new_test
+
+This command copies the file sample.txt from the HDFS directory /test/ to another HDFS location /user/abhijeetso21/new_test. Unlike -put or -get, this operation happens completely inside HDFS, meaning the file is copied from one HDFS path to another without involving the local filesystem.
+
+hdfs dfs -ls /user/abhijeetso21/new_test/
+
+
+13. Remove commands 
+
+hdfs dfs -rm /user/abhijeetso21/new_test/sample.txt
+
+Output:
+Deleted /user/abhijeetso21/new_test/sample.txt
+
+This command deletes the file sample.txt from the HDFS directory /user/abhijeetso21/new_test. The -rm option in HDFS works like the Linux rm command, permanently removing the specified file from Hadoop Distributed File System storage.
+
+Similarly
+
+hdfs dfs -rm -r /test
+
+Output:
+Deleted /test
+
+
+hdfs dfs -rm -r /user/abhijeetso21/new_test
+
+Output:
+Deleted /user/abhijeetso21/new_test
+
+
+
+
+
+
+
+
+
+
+
+

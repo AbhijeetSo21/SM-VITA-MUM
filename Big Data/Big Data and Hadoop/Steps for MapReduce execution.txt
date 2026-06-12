@@ -1,0 +1,17 @@
+1. Upload mcp.jar program to Gateway machine.
+
+2. Open the terminal and type chmod 777 mcp.jar
+
+3. Create a folder called stocks in HDFS and upload NYSE_Data.txt there
+
+4. Run the program by executing the following command
+
+yarn jar mcp.jar MaxClosePrice stocks/NYSE_Data.txt stocks_output
+
+5. Once the program finishes, check the stocks_output folder for the final result
+
+hdfs dfs -cat stocks_output/part-r-00000
+
+To download the results
+
+hdfs dfs -get stocks_output/part-r-00000 /home/itv001895

@@ -1,0 +1,100 @@
+import numpy as np
+
+arr1= np.array([[10,20,30],[40,50,60]])
+arr2=np.array([[70,80,90],[100,110,120]])
+
+hstack1=np.hstack((arr1,arr2))
+print("Let's print horizontal stack")
+print(hstack1)
+"""
+[[ 10  20  30  70  80  90]     horizontally stacked
+ [ 40  50  60 100 110 120]]
+
+Arrays are joined column-wise (side by side). Number of rows remains same, columns increase.
+
+"""
+vstack1=np.vstack((arr1,arr2))
+print("Let's print vertical stack")
+print(vstack1)
+"""
+[[ 10  20  30]			vertically stacked
+ [ 40  50  60]
+ [ 70  80  90]
+ [100 110 120]]
+
+Arrays are joined row-wise (one below another). Number of columns remains same, rows increase.
+
+"""
+dstack1=np.dstack((arr1,arr2))
+print("Let's print d stack")
+print(dstack1)
+
+"""
+[[[ 10  70]    
+  [ 20  80]
+  [ 30  90]]
+
+ [[ 40 100]
+  [ 50 110]
+  [ 60 120]]]
+
+Arrays are stacked along the third dimension (depth). Corresponding elements from both arrays are grouped together.
+i.e.
+Each element becomes a pair: one from first array and one from second array.
+
+"""
+
+zerostack=np.stack((arr1,arr2),axis=0)
+print("let's print axis-0 stack")
+print(zerostack)
+
+"""
+[[[ 10  20  30]
+  [ 40  50  60]]
+
+ [[ 70  80  90]
+  [100 110 120]]]
+
+A new dimension is added at axis 0. The arrays are stacked as separate 2D layers.
+i.e.
+Both 2D arrays are stacked one below another as separate layers.
+"""
+
+onestack=np.stack((arr1,arr2),axis=1)
+print("let's print axis-1 stack")
+print(onestack)
+
+"""
+
+since it is going to create 3d array, in 3d array second is no. of rows
+so both 2d arrays 0th rows and 1st rows are stacked one below another.
+i.e.
+0th rows of both arrays are grouped, then 1st rows are grouped
+
+[[[ 10  20  30]        # 0th row of first 2d array
+  [ 70  80  90]]       # 0th row of second 2d array
+
+ [[ 40  50  60]        # 1st row of first 2d array
+  [100 110 120]]]      # 1st row of second 2d array
+
+"""
+
+twostack=np.stack((arr1,arr2),axis=2)
+print("let's print axis-2 stack")
+print(twostack)
+
+"""
+[[[ 10  70]
+  [ 20  80]
+  [ 30  90]]
+
+ [[ 40 100]
+  [ 50 110]
+  [ 60 120]]]
+
+
+A new dimension is added at axis 2. Corresponding elements from both arrays are combined column-wise, forming pairs.”
+i.e.
+Each element becomes a pair: [element from arr1, element from arr2] at the same position.”
+
+"""

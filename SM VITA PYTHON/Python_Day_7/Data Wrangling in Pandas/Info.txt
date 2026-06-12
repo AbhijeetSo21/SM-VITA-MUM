@@ -1,0 +1,12 @@
+Data Wrangling is the process of gathering, collecting, and transforming Raw data into another format for better understanding, decision-making, accessing, and analysis in less time. Data Wrangling is also known as Data Munging.
+
+In short,Data Wrangling involves:
+
+Transforming data into required format
+	Reshaping 
+	Merging 
+	Aggregating 
+
+Goal: Make data useful for analysis/model
+
+Data Wrangling = Data Cleaning + Data Transformation

@@ -1,0 +1,11 @@
+def disp(x,y,z):
+    print(x+"\t"+y+"\t"+z)
+
+s = "ABC"
+
+print(*s)         
+
+# disp(s)    # Error disp() missing 2 required positional arguments: 'y' and 'z'
+
+disp(*s)    # No problem as "s" string will be unpacked and elements will be sent individually
+

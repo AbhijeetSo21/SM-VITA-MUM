@@ -1,0 +1,16 @@
+class A:
+    pass
+
+print(id(A))   #  2069268780032
+print(type(A))   # <class 'type'>
+ref1=A()
+print(id(ref1))  # 2069275222096
+print(type(ref1))  # <class '__main__.A'>
+
+class B:
+    pass
+
+print(id(B))  #  2446174644528
+print(type(B)) # <class 'type'>
+
+print(id(A)==id(B))  # False

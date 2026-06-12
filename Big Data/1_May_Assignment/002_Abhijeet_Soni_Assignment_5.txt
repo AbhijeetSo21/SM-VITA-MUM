@@ -1,0 +1,680 @@
+Last login: Thu Apr 30 17:36:12 on ttys000
+(base) abhi@Abhijeets-MacBook-Air ~ % mongosh
+Current Mongosh Log ID:	69f345e9cb31e216735a7b42
+Connecting to:		mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.8.2
+Using MongoDB:		7.0.32
+Using Mongosh:		2.8.2
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-04-30T17:36:51.124+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+   2026-04-30T17:36:51.124+05:30: This server is bound to localhost. Remote systems will be unable to connect to this server. Start the server with --bind_ip <address> to specify which IP addresses it should serve responses from, or with --bind_ip_all to bind to all interfaces. If this behavior is desired, start the server with --bind_ip 127.0.0.1 to disable this warning
+   2026-04-30T17:36:51.124+05:30: Soft rlimits for open file descriptors too low
+------
+
+test> use bookstore
+switched to db bookstore
+bookstore> db.createCollection("books")
+{ ok: 1 }
+bookstore> show collections
+books
+bookstore> db.books.insertMany([
+| {
+|   "title": "The Silent Patient",
+|   "authors": ["Alex Michaelides"],
+|   "published_year": 2019,
+|   "price": 499,
+|   "genres": ["Thriller", "Mystery"],
+|   "publisher": {
+|     "name": "Celadon Books",
+|     "location": "USA"
+|   },
+|   "reviews": [
+|     { "user": "Ravi", "rating": 5, "comment": "Amazing twist!" },
+|     { "user": "Anita", "rating": 4, "comment": "Great read" }
+|   ]
+| },
+| {
+|   "title": "Atomic Habits",
+|   "authors": ["James Clear"],
+|   "published_year": 2018,
+|   "price": 450,
+|   "genres": ["Self-help"],
+|   "publisher": {
+|     "name": "Penguin",
+|     "location": "UK"
+|   },
+|   "reviews": [
+|     { "user": "Rahul", "rating": 5, "comment": "Life changing" }
+|   ]
+| },
+| {
+|   "title": "The Alchemist",
+|   "authors": ["Paulo Coelho"],
+|   "published_year": 1988,
+|   "price": 350,
+|   "genres": ["Fiction", "Adventure"],
+|   "publisher": {
+|     "name": "HarperCollins",
+|     "location": "Brazil"
+|   },
+|   "reviews": [
+|     { "user": "Meera", "rating": 4, "comment": "Inspirational" }
+|   ]
+| }
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69f34663cb31e216735a7b43'),
+    '1': ObjectId('69f34663cb31e216735a7b44'),
+    '2': ObjectId('69f34663cb31e216735a7b45')
+  }
+}
+bookstore> db.books.find()
+[
+  {
+    _id: ObjectId('69f34663cb31e216735a7b43'),
+    title: 'The Silent Patient',
+    authors: [ 'Alex Michaelides' ],
+    published_year: 2019,
+    price: 499,
+    genres: [ 'Thriller', 'Mystery' ],
+    publisher: { name: 'Celadon Books', location: 'USA' },
+    reviews: [
+      { user: 'Ravi', rating: 5, comment: 'Amazing twist!' },
+      { user: 'Anita', rating: 4, comment: 'Great read' }
+    ]
+  },
+  {
+    _id: ObjectId('69f34663cb31e216735a7b44'),
+    title: 'Atomic Habits',
+    authors: [ 'James Clear' ],
+    published_year: 2018,
+    price: 450,
+    genres: [ 'Self-help' ],
+    publisher: { name: 'Penguin', location: 'UK' },
+    reviews: [ { user: 'Rahul', rating: 5, comment: 'Life changing' } ]
+  },
+  {
+    _id: ObjectId('69f34663cb31e216735a7b45'),
+    title: 'The Alchemist',
+    authors: [ 'Paulo Coelho' ],
+    published_year: 1988,
+    price: 350,
+    genres: [ 'Fiction', 'Adventure' ],
+    publisher: { name: 'HarperCollins', location: 'Brazil' },
+    reviews: [ { user: 'Meera', rating: 4, comment: 'Inspirational' } ]
+  }
+]
+bookstore> db.books.find({}, {title:1, price:1, _id:0})
+[
+  { title: 'The Silent Patient', price: 499 },
+  { title: 'Atomic Habits', price: 450 },
+  { title: 'The Alchemist', price: 350 }
+]
+bookstore> db.books.find({published_year:{$gt:2015}})
+[
+  {
+    _id: ObjectId('69f34663cb31e216735a7b43'),
+    title: 'The Silent Patient',
+    authors: [ 'Alex Michaelides' ],
+    published_year: 2019,
+    price: 499,
+    genres: [ 'Thriller', 'Mystery' ],
+    publisher: { name: 'Celadon Books', location: 'USA' },
+    reviews: [
+      { user: 'Ravi', rating: 5, comment: 'Amazing twist!' },
+      { user: 'Anita', rating: 4, comment: 'Great read' }
+    ]
+  },
+  {
+    _id: ObjectId('69f34663cb31e216735a7b44'),
+    title: 'Atomic Habits',
+    authors: [ 'James Clear' ],
+    published_year: 2018,
+    price: 450,
+    genres: [ 'Self-help' ],
+    publisher: { name: 'Penguin', location: 'UK' },
+    reviews: [ { user: 'Rahul', rating: 5, comment: 'Life changing' } ]
+  }
+]
+bookstore> db.books.find({price:{$lt:400}})
+[
+  {
+    _id: ObjectId('69f34663cb31e216735a7b45'),
+    title: 'The Alchemist',
+    authors: [ 'Paulo Coelho' ],
+    published_year: 1988,
+    price: 350,
+    genres: [ 'Fiction', 'Adventure' ],
+    publisher: { name: 'HarperCollins', location: 'Brazil' },
+    reviews: [ { user: 'Meera', rating: 4, comment: 'Inspirational' } ]
+  }
+]
+bookstore> db.books.insertOne({
+|   title: "Deep Work",
+|   authors: ["Cal Newport", "John Doe"],
+|   published_year: 2016,
+|   price: 400,
+|   genres: ["Productivity", "Self-help"],
+|   publisher: {
+|     name: "Grand Central Publishing",
+|     location: "USA"
+|   },
+|   reviews: [
+|     {
+|       user: "Amit",
+|       rating: 5,
+|       comment: "Very useful book"
+|     },
+|     {
+|       user: "Neha",
+|       rating: 4,
+|       comment: "Good insights"
+|     }
+|   ]
+| })
+{
+  acknowledged: true,
+  insertedId: ObjectId('69f3488dcb31e216735a7b46')
+}
+bookstore> db.books.find({authors:"Paulo Coelho"})
+[
+  {
+    _id: ObjectId('69f34663cb31e216735a7b45'),
+    title: 'The Alchemist',
+    authors: [ 'Paulo Coelho' ],
+    published_year: 1988,
+    price: 350,
+    genres: [ 'Fiction', 'Adventure' ],
+    publisher: { name: 'HarperCollins', location: 'Brazil' },
+    reviews: [ { user: 'Meera', rating: 4, comment: 'Inspirational' } ]
+  }
+]
+bookstore> db.books.find({ genres: "Thriller" })
+[
+  {
+    _id: ObjectId('69f34663cb31e216735a7b43'),
+    title: 'The Silent Patient',
+    authors: [ 'Alex Michaelides' ],
+    published_year: 2019,
+    price: 499,
+    genres: [ 'Thriller', 'Mystery' ],
+    publisher: { name: 'Celadon Books', location: 'USA' },
+    reviews: [
+      { user: 'Ravi', rating: 5, comment: 'Amazing twist!' },
+      { user: 'Anita', rating: 4, comment: 'Great read' }
+    ]
+  }
+]
+bookstore> db.books.update({}, {$mul:{price:1.1}})
+DeprecationWarning: Collection.update() is deprecated. Use updateOne, updateMany, or bulkWrite.
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+bookstore> db.books.updateMany({}, {$mul:{price:1.1}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 4,
+  modifiedCount: 4,
+  upsertedCount: 0
+}
+bookstore> db.books.updateMany({}, {$set : {discount:10}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 4,
+  modifiedCount: 4,
+  upsertedCount: 0
+}
+bookstore> db.books.updateOne(
+|   { title: "Atomic Habits" },
+|   {
+|     $push: {
+|       reviews: {
+|         user: "Karan",
+|         rating: 5,
+|         comment: "Must read!"
+|       }
+|     }
+|   }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+bookstore> db.books.find()
+[
+  {
+    _id: ObjectId('69f34663cb31e216735a7b43'),
+    title: 'The Silent Patient',
+    authors: [ 'Alex Michaelides' ],
+    published_year: 2019,
+    price: 603.7900000000002,
+    genres: [ 'Thriller', 'Mystery' ],
+    publisher: { name: 'Celadon Books', location: 'USA' },
+    reviews: [
+      { user: 'Ravi', rating: 5, comment: 'Amazing twist!' },
+      { user: 'Anita', rating: 4, comment: 'Great read' }
+    ],
+    discount: 10
+  },
+  {
+    _id: ObjectId('69f34663cb31e216735a7b44'),
+    title: 'Atomic Habits',
+    authors: [ 'James Clear' ],
+    published_year: 2018,
+    price: 495.00000000000006,
+    genres: [ 'Self-help' ],
+    publisher: { name: 'Penguin', location: 'UK' },
+    reviews: [
+      { user: 'Rahul', rating: 5, comment: 'Life changing' },
+      { user: 'Karan', rating: 5, comment: 'Must read!' }
+    ],
+    discount: 10
+  },
+  {
+    _id: ObjectId('69f34663cb31e216735a7b45'),
+    title: 'The Alchemist',
+    authors: [ 'Paulo Coelho' ],
+    published_year: 1988,
+    price: 385.00000000000006,
+    genres: [ 'Fiction', 'Adventure' ],
+    publisher: { name: 'HarperCollins', location: 'Brazil' },
+    reviews: [ { user: 'Meera', rating: 4, comment: 'Inspirational' } ],
+    discount: 10
+  },
+  {
+    _id: ObjectId('69f3488dcb31e216735a7b46'),
+    title: 'Deep Work',
+    authors: [ 'Cal Newport', 'John Doe' ],
+    published_year: 2016,
+    price: 440.00000000000006,
+    genres: [ 'Productivity', 'Self-help' ],
+    publisher: { name: 'Grand Central Publishing', location: 'USA' },
+    reviews: [
+      { user: 'Amit', rating: 5, comment: 'Very useful book' },
+      { user: 'Neha', rating: 4, comment: 'Good insights' }
+    ],
+    discount: 10
+  }
+]
+bookstore> db.books.deleteMany({published_year:{$lt:1990}})
+{ acknowledged: true, deletedCount: 1 }
+bookstore> db.books.find()
+[
+  {
+    _id: ObjectId('69f34663cb31e216735a7b43'),
+    title: 'The Silent Patient',
+    authors: [ 'Alex Michaelides' ],
+    published_year: 2019,
+    price: 603.7900000000002,
+    genres: [ 'Thriller', 'Mystery' ],
+    publisher: { name: 'Celadon Books', location: 'USA' },
+    reviews: [
+      { user: 'Ravi', rating: 5, comment: 'Amazing twist!' },
+      { user: 'Anita', rating: 4, comment: 'Great read' }
+    ],
+    discount: 10
+  },
+  {
+    _id: ObjectId('69f34663cb31e216735a7b44'),
+    title: 'Atomic Habits',
+    authors: [ 'James Clear' ],
+    published_year: 2018,
+    price: 495.00000000000006,
+    genres: [ 'Self-help' ],
+    publisher: { name: 'Penguin', location: 'UK' },
+    reviews: [
+      { user: 'Rahul', rating: 5, comment: 'Life changing' },
+      { user: 'Karan', rating: 5, comment: 'Must read!' }
+    ],
+    discount: 10
+  },
+  {
+    _id: ObjectId('69f3488dcb31e216735a7b46'),
+    title: 'Deep Work',
+    authors: [ 'Cal Newport', 'John Doe' ],
+    published_year: 2016,
+    price: 440.00000000000006,
+    genres: [ 'Productivity', 'Self-help' ],
+    publisher: { name: 'Grand Central Publishing', location: 'USA' },
+    reviews: [
+      { user: 'Amit', rating: 5, comment: 'Very useful book' },
+      { user: 'Neha', rating: 4, comment: 'Good insights' }
+    ],
+    discount: 10
+  }
+]
+bookstore> db.books.find({ price: {$gt : 400} })
+[
+  {
+    _id: ObjectId('69f34663cb31e216735a7b43'),
+    title: 'The Silent Patient',
+    authors: [ 'Alex Michaelides' ],
+    published_year: 2019,
+    price: 603.7900000000002,
+    genres: [ 'Thriller', 'Mystery' ],
+    publisher: { name: 'Celadon Books', location: 'USA' },
+    reviews: [
+      { user: 'Ravi', rating: 5, comment: 'Amazing twist!' },
+      { user: 'Anita', rating: 4, comment: 'Great read' }
+    ],
+    discount: 10
+  },
+  {
+    _id: ObjectId('69f34663cb31e216735a7b44'),
+    title: 'Atomic Habits',
+    authors: [ 'James Clear' ],
+    published_year: 2018,
+    price: 495.00000000000006,
+    genres: [ 'Self-help' ],
+    publisher: { name: 'Penguin', location: 'UK' },
+    reviews: [
+      { user: 'Rahul', rating: 5, comment: 'Life changing' },
+      { user: 'Karan', rating: 5, comment: 'Must read!' }
+    ],
+    discount: 10
+  },
+  {
+    _id: ObjectId('69f3488dcb31e216735a7b46'),
+    title: 'Deep Work',
+    authors: [ 'Cal Newport', 'John Doe' ],
+    published_year: 2016,
+    price: 440.00000000000006,
+    genres: [ 'Productivity', 'Self-help' ],
+    publisher: { name: 'Grand Central Publishing', location: 'USA' },
+    reviews: [
+      { user: 'Amit', rating: 5, comment: 'Very useful book' },
+      { user: 'Neha', rating: 4, comment: 'Good insights' }
+    ],
+    discount: 10
+  }
+]
+bookstore> db.books.find({
+|   published_year: { $lt: 2000 }
+| })
+
+bookstore> db.books.find({"reviews.rating":{$gte:4}})
+[
+  {
+    _id: ObjectId('69f34663cb31e216735a7b43'),
+    title: 'The Silent Patient',
+    authors: [ 'Alex Michaelides' ],
+    published_year: 2019,
+    price: 603.7900000000002,
+    genres: [ 'Thriller', 'Mystery' ],
+    publisher: { name: 'Celadon Books', location: 'USA' },
+    reviews: [
+      { user: 'Ravi', rating: 5, comment: 'Amazing twist!' },
+      { user: 'Anita', rating: 4, comment: 'Great read' }
+    ],
+    discount: 10
+  },
+  {
+    _id: ObjectId('69f34663cb31e216735a7b44'),
+    title: 'Atomic Habits',
+    authors: [ 'James Clear' ],
+    published_year: 2018,
+    price: 495.00000000000006,
+    genres: [ 'Self-help' ],
+    publisher: { name: 'Penguin', location: 'UK' },
+    reviews: [
+      { user: 'Rahul', rating: 5, comment: 'Life changing' },
+      { user: 'Karan', rating: 5, comment: 'Must read!' }
+    ],
+    discount: 10
+  },
+  {
+    _id: ObjectId('69f3488dcb31e216735a7b46'),
+    title: 'Deep Work',
+    authors: [ 'Cal Newport', 'John Doe' ],
+    published_year: 2016,
+    price: 440.00000000000006,
+    genres: [ 'Productivity', 'Self-help' ],
+    publisher: { name: 'Grand Central Publishing', location: 'USA' },
+    reviews: [
+      { user: 'Amit', rating: 5, comment: 'Very useful book' },
+      { user: 'Neha', rating: 4, comment: 'Good insights' }
+    ],
+    discount: 10
+  }
+]
+bookstore> db.books.find({price:{$gte:450}})
+[
+  {
+    _id: ObjectId('69f34663cb31e216735a7b43'),
+    title: 'The Silent Patient',
+    authors: [ 'Alex Michaelides' ],
+    published_year: 2019,
+    price: 603.7900000000002,
+    genres: [ 'Thriller', 'Mystery' ],
+    publisher: { name: 'Celadon Books', location: 'USA' },
+    reviews: [
+      { user: 'Ravi', rating: 5, comment: 'Amazing twist!' },
+      { user: 'Anita', rating: 4, comment: 'Great read' }
+    ],
+    discount: 10
+  },
+  {
+    _id: ObjectId('69f34663cb31e216735a7b44'),
+    title: 'Atomic Habits',
+    authors: [ 'James Clear' ],
+    published_year: 2018,
+    price: 495.00000000000006,
+    genres: [ 'Self-help' ],
+    publisher: { name: 'Penguin', location: 'UK' },
+    reviews: [
+      { user: 'Rahul', rating: 5, comment: 'Life changing' },
+      { user: 'Karan', rating: 5, comment: 'Must read!' }
+    ],
+    discount: 10
+  }
+]
+bookstore> db.books.find({published_year:{$ne:2019}})
+[
+  {
+    _id: ObjectId('69f34663cb31e216735a7b44'),
+    title: 'Atomic Habits',
+    authors: [ 'James Clear' ],
+    published_year: 2018,
+    price: 495.00000000000006,
+    genres: [ 'Self-help' ],
+    publisher: { name: 'Penguin', location: 'UK' },
+    reviews: [
+      { user: 'Rahul', rating: 5, comment: 'Life changing' },
+      { user: 'Karan', rating: 5, comment: 'Must read!' }
+    ],
+    discount: 10
+  },
+  {
+    _id: ObjectId('69f3488dcb31e216735a7b46'),
+    title: 'Deep Work',
+    authors: [ 'Cal Newport', 'John Doe' ],
+    published_year: 2016,
+    price: 440.00000000000006,
+    genres: [ 'Productivity', 'Self-help' ],
+    publisher: { name: 'Grand Central Publishing', location: 'USA' },
+    reviews: [
+      { user: 'Amit', rating: 5, comment: 'Very useful book' },
+      { user: 'Neha', rating: 4, comment: 'Good insights' }
+    ],
+    discount: 10
+  }
+]
+bookstore> db.books.find({genres:{$in:['Fiction', 'Self-help']}})
+[
+  {
+    _id: ObjectId('69f34663cb31e216735a7b44'),
+    title: 'Atomic Habits',
+    authors: [ 'James Clear' ],
+    published_year: 2018,
+    price: 495.00000000000006,
+    genres: [ 'Self-help' ],
+    publisher: { name: 'Penguin', location: 'UK' },
+    reviews: [
+      { user: 'Rahul', rating: 5, comment: 'Life changing' },
+      { user: 'Karan', rating: 5, comment: 'Must read!' }
+    ],
+    discount: 10
+  },
+  {
+    _id: ObjectId('69f3488dcb31e216735a7b46'),
+    title: 'Deep Work',
+    authors: [ 'Cal Newport', 'John Doe' ],
+    published_year: 2016,
+    price: 440.00000000000006,
+    genres: [ 'Productivity', 'Self-help' ],
+    publisher: { name: 'Grand Central Publishing', location: 'USA' },
+    reviews: [
+      { user: 'Amit', rating: 5, comment: 'Very useful book' },
+      { user: 'Neha', rating: 4, comment: 'Good insights' }
+    ],
+    discount: 10
+  }
+]
+bookstore> db.books.find({
+|   $expr: { $gt: [{ $size: "$authors" }, 1] }
+| })
+[
+  {
+    _id: ObjectId('69f3488dcb31e216735a7b46'),
+    title: 'Deep Work',
+    authors: [ 'Cal Newport', 'John Doe' ],
+    published_year: 2016,
+    price: 440.00000000000006,
+    genres: [ 'Productivity', 'Self-help' ],
+    publisher: { name: 'Grand Central Publishing', location: 'USA' },
+    reviews: [
+      { user: 'Amit', rating: 5, comment: 'Very useful book' },
+      { user: 'Neha', rating: 4, comment: 'Good insights' }
+    ],
+    discount: 10
+  }
+]
+bookstore> db.books.find({"reviews.rating":5})
+[
+  {
+    _id: ObjectId('69f34663cb31e216735a7b43'),
+    title: 'The Silent Patient',
+    authors: [ 'Alex Michaelides' ],
+    published_year: 2019,
+    price: 603.7900000000002,
+    genres: [ 'Thriller', 'Mystery' ],
+    publisher: { name: 'Celadon Books', location: 'USA' },
+    reviews: [
+      { user: 'Ravi', rating: 5, comment: 'Amazing twist!' },
+      { user: 'Anita', rating: 4, comment: 'Great read' }
+    ],
+    discount: 10
+  },
+  {
+    _id: ObjectId('69f34663cb31e216735a7b44'),
+    title: 'Atomic Habits',
+    authors: [ 'James Clear' ],
+    published_year: 2018,
+    price: 495.00000000000006,
+    genres: [ 'Self-help' ],
+    publisher: { name: 'Penguin', location: 'UK' },
+    reviews: [
+      { user: 'Rahul', rating: 5, comment: 'Life changing' },
+      { user: 'Karan', rating: 5, comment: 'Must read!' }
+    ],
+    discount: 10
+  },
+  {
+    _id: ObjectId('69f3488dcb31e216735a7b46'),
+    title: 'Deep Work',
+    authors: [ 'Cal Newport', 'John Doe' ],
+    published_year: 2016,
+    price: 440.00000000000006,
+    genres: [ 'Productivity', 'Self-help' ],
+    publisher: { name: 'Grand Central Publishing', location: 'USA' },
+    reviews: [
+      { user: 'Amit', rating: 5, comment: 'Very useful book' },
+      { user: 'Neha', rating: 4, comment: 'Good insights' }
+    ],
+    discount: 10
+  }
+]
+bookstore> db.books.find({genres:"Adventure"})
+
+bookstore> db.books.addIndex({price:1})
+TypeError: db.books.addIndex is not a function
+bookstore> db.books.createIndex({price:1})
+price_1
+bookstore> db.books.getIndexes()
+[
+  { v: 2, key: { _id: 1 }, name: '_id_' },
+  { v: 2, key: { price: 1 }, name: 'price_1' }
+]
+bookstore> db.books.createIndexes({published_year:1, price:-1})
+TypeError: e.map is not a function
+bookstore> db.books.createIndex({
+|   published_year: 1,
+|   price: -1
+| })
+published_year_1_price_-1
+bookstore> db.books.find({
+|   published_year: { $gt: 2010 }
+| }).sort({ price: -1 })
+[
+  {
+    _id: ObjectId('69f34663cb31e216735a7b43'),
+    title: 'The Silent Patient',
+    authors: [ 'Alex Michaelides' ],
+    published_year: 2019,
+    price: 603.7900000000002,
+    genres: [ 'Thriller', 'Mystery' ],
+    publisher: { name: 'Celadon Books', location: 'USA' },
+    reviews: [
+      { user: 'Ravi', rating: 5, comment: 'Amazing twist!' },
+      { user: 'Anita', rating: 4, comment: 'Great read' }
+    ],
+    discount: 10
+  },
+  {
+    _id: ObjectId('69f34663cb31e216735a7b44'),
+    title: 'Atomic Habits',
+    authors: [ 'James Clear' ],
+    published_year: 2018,
+    price: 495.00000000000006,
+    genres: [ 'Self-help' ],
+    publisher: { name: 'Penguin', location: 'UK' },
+    reviews: [
+      { user: 'Rahul', rating: 5, comment: 'Life changing' },
+      { user: 'Karan', rating: 5, comment: 'Must read!' }
+    ],
+    discount: 10
+  },
+  {
+    _id: ObjectId('69f3488dcb31e216735a7b46'),
+    title: 'Deep Work',
+    authors: [ 'Cal Newport', 'John Doe' ],
+    published_year: 2016,
+    price: 440.00000000000006,
+    genres: [ 'Productivity', 'Self-help' ],
+    publisher: { name: 'Grand Central Publishing', location: 'USA' },
+    reviews: [
+      { user: 'Amit', rating: 5, comment: 'Very useful book' },
+      { user: 'Neha', rating: 4, comment: 'Good insights' }
+    ],
+    discount: 10
+  }
+]
+bookstore> db.books.createIndex({ genres: 1 })
+genres_1
+bookstore> db.books.find({ genres: "Fiction" })
+
+bookstore> 

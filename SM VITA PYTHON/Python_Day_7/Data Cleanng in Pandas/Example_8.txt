@@ -1,0 +1,34 @@
+import pandas as pd
+
+data = {
+    "Name": [" Alice", "BOB", "charlie ", "david", "EVE"],
+    "Age": [25, 200, 30, 22, None],
+    "Email": ["alice@gmail.com", "bobgmail.com", "charlie@gmail", None, "eve@gmail.com"],
+    "Salary": ["50000", "60000", "not available", "45000", "70000"],
+    "Join_Date": ["2022-01-01", "24-08-2025", "2024-05-27", "2022-04-01", "07-20-2021"]
+}
+
+df = pd.DataFrame(data)
+print(df)
+"""
+It converts the Join_Date column into datetime format
+
+errors='coerce' means:
+
+If conversion fails, replace the value 
+with a missing value instead of throwing an error.
+"""
+df['Join_Date'] = pd.to_datetime(
+    df['Join_Date'],
+    format='mixed',   # handles different formats
+    dayfirst=True,    # important for 24-08-2025 e.g.
+    errors='coerce'  # means invalid values are converted to missing values instead of raising an error
+)
+"""
+converts it into dd-mm-yy format
+"""
+df['Join_Date'] = df['Join_Date'].dt.strftime('%d-%m-%y')
+
+
+print("After correcting date format\n")
+print(df)

@@ -1,0 +1,32 @@
+In Python, only # is a real comment.”
+
+Triple quotes (''' or """) actually create strings, not comments.
+
+If we don’t assign these strings, Python ignores them, so they behave like multi-line comments.
+
+If we assign them, they become normal string objects.
+
+e.g.
+
+			Sample.py
+
+# This program gives SyntaxError: invalid syntax
+
+"""
+this is multiline string actually
+but since it is not assigned to any variable
+it is ignored by python
+"""
+
+'''
+this is also a multiline string actually
+but since it is not assigned to any variable
+it is ignored by python
+'''
+
+x = """ this is comment """
+y=''' this is another type'''
+print(x)
+print(y)
+a=#this is single line    # you cannot assign
+print(a)

@@ -1,0 +1,27 @@
+Imagine you have the ages of 20 students in a class:
+
+[12, 13, 13, 14, 15, 15, 16, 16, 16, 17, 
+ 17, 17, 18, 18, 19, 19, 20, 21, 21, 22]
+
+
+A histogram can answer:
+
+How many students are aged between 12–14?
+
+How many between 15–17?
+
+How many between 18–20?
+
+Instead of listing each age, we group them into ranges (bins).
+
+ Why do we need a Histogram (vs other plots)?
+
+Bar Chart: Good for comparing categories (Math vs English vs Science).
+
+Line Plot: Good for trends over time.
+
+Scatter Plot: Good for relationships between two variables.
+
+Histogram: Best for understanding the shape of data distribution (spread, skewness, peaks, gaps).
+
+ Example: If you want to check if exam scores are mostly average, or skewed towards high/low marks — histogram is the right choice.

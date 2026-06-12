@@ -1,0 +1,126 @@
+
+import pandas as pd
+
+data = {
+    "EmpID": range(101, 111),
+    "Name": ["Arjun", "Bhavna", "Chetan", "Divya", "Eshan",
+             "Fatima", "Gaurav", "Heena", "Imran", "Juhi"],
+    "Age": [25, 30, 28, 26, 35, 40, 29, 31, 27, 33],
+    "Gender": ["M", "F", "M", "F", "M", "F", "M", "F", "M", "F"],
+    "Department": ["HR", "IT", "Finance", "IT", "Sales",
+                   "Finance", "HR", "IT", "Sales", "Finance"],
+    "Position": ["Manager", "Developer", "Analyst", "Tester", "Sales Exec",
+                 "Analyst", "Recruiter", "Developer", "Sales Exec", "Manager"],
+    "Salary": [50000, 60000, 55000, 48000, 45000,
+               52000, 47000, 61000, 46000, 58000],
+    "Experience(Years)": [5, 3, 4, 2, 7, 10, 3, 6, 2, 8],
+    "Projects": [3, 5, 4, 2, 7, 6, 2, 8, 3, 5],
+    "Rating": [4.2, 3.8, 4.5, 3.0, 4.0, 4.8, 3.2, 4.7, 3.5, 4.6],
+    "Joining_Year": [2018, 2020, 2019, 2021, 2015, 2012, 2020, 2017, 2021, 2013],
+    "City": ["Delhi", "Mumbai", "Delhi", "Bangalore", "Pune",
+             "Chennai", "Mumbai", "Delhi", "Pune", "Chennai"]
+}
+
+df = pd.DataFrame(data)
+print("Employee Dataset:")
+print(df.to_string(index=False))
+
+"""
+Employees with Salary greater than 55,000:
+
+"""
+pd.set_option('display.width', 1000)  # all columns in one line
+pd.set_option('display.max_columns', None) # to display all columns,try commenting this
+print("\nEmployees with salary greater than 55000\n")
+print(df[df["Salary"] > 55000])
+
+print("\nWith selective columns\n")
+print(df[df["Salary"] > 55000][["EmpID", "Name", "Salary", "City"]])
+
+"""
+ 2. **Multiple Conditions**
+
+Employees in IT department with more than 4 years of experience:
+
+"""
+print("\n\n")
+print(df[(df["Department"] == "IT") & (df["Experience(Years)"] > 4)])
+
+
+"""
+3. **Filter by Membership**
+
+Employees in HR or Sales:
+
+"""
+print("\n\n")
+print(df[df["Department"].isin(["HR", "Sales"])])
+
+
+"""
+4. **Filter by String Contains**
+
+Employees whose Position contains "Manager":
+
+"""
+print("\n\n")
+print(df[df["Position"].str.contains("Manager")])
+
+""" 
+5. **Filter by Range**
+
+Employees with Rating between 4.0 and 4.5:
+
+"""
+print("\n\n")
+print(df[df["Rating"].between(4.0, 4.5)])
+
+"""
+6. **Filter by Top N**
+
+Top 3 highest paid employees:
+
+"""
+print("\n\n")
+print(df.nlargest(3, "Salary"))
+
+"""
+7. **Filter by Query (SQL-like)**
+
+Employees who joined after 2015 and have more than 5 projects:
+
+"""
+print("\n\n")
+print(df.query("Joining_Year > 2015 and Projects > 5"))
+
+"""
+8. **Filter by Duplicates**
+
+Check duplicate Departments:
+
+"""
+print("\n\n")
+print(df[df.duplicated("Department")])
+
+"""
+9. **Filter using Lambda**
+
+Employees whose Salary per Project is greater than 12,000:
+
+axis=1 means apply the function on each ROW
+
+"""
+print("\n\n")
+print(df[df.apply(lambda x: x["Salary"]/x["Projects"] > 12000, axis=1)])
+
+"""
+10. **Complex Filtering**
+
+Employees in (Finance OR IT) AND Rating > 4.0 AND Experience > 3 years:
+
+"""
+print("\n\n")
+print(df[(df["Department"].isin(["Finance", "IT"])) &
+         (df["Rating"] > 4.0) &
+         (df["Experience(Years)"] > 3)])
+

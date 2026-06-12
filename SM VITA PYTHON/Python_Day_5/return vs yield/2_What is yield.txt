@@ -1,0 +1,31 @@
+yield sends one value at a time and pauses the function
+
+ Example
+
+def get_numbers():
+    yield 1
+    yield 2
+    yield 3
+
+for i in get_numbers():
+    print(i)
+
+ Output:
+
+1
+2
+3
+
+	 How yield works internally?
+
+Function is called → does NOT run immediately
+
+It returns a generator object
+
+When loop starts:
+
+runs till yield 1 → returns 1 → pauses
+
+resumes → yield 2 → returns 2 → pauses
+
+resumes → yield 3 → returns 3 → ends

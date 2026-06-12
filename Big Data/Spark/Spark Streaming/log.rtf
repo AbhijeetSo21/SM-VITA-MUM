@@ -1,0 +1,84 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 import os\
+import time\
+import random\
+from faker import Faker\
+from datetime import datetime\
+\
+# Initialize Faker\
+fake = Faker()\
+\
+# Log file directory (Databricks File System path)\
+log_dir = "/dbfs/tmp/logs/"\
+os.makedirs(log_dir, exist_ok=True)\
+\
+# Function to pick a weighted random key\
+def pick_weighted_key(weighted_dict):\
+    total_weight = sum(weighted_dict.values())\
+    rand_val = random.randint(1, total_weight)\
+    running_sum = 0\
+    for key, weight in weighted_dict.items():\
+        running_sum += weight\
+        if rand_val <= running_sum:\
+            return key\
+    return list(weighted_dict.keys())[0]\
+\
+# Define readable department names\
+DEPARTMENTS = ["fan_shop", "fitness", "footwear", "team_sports", "outdoors", "electronics"]\
+\
+# Define request paths, response codes, and user agents\
+REQUESTS = \{\
+    "/departments": 40,\
+    "/department/\{\}/categories": 20,\
+    "/department/\{\}/products": 10,\
+    "/categories/\{\}/products": 5,\
+    "/product/\{\}": 10,\
+    "/add_to_cart/\{\}": 5,\
+    "/login": 5,\
+    "/logout": 2,\
+    "/checkout": 3,\
+    "/support": 1\
+\}\
+\
+RESPONSE_CODES = \{200: 92, 404: 5, 503: 3\}\
+USER_AGENTS = \{\
+    "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36": 11,\
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_9_3) AppleWebKit/537.36": 5,\
+    "Mozilla/5.0 (Windows NT 6.1; rv:30.0) Gecko/20100101 Firefox/30.0": 3,\
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36": 2,\
+    "Mozilla/5.0 (Windows NT 6.3; WOW64) AppleWebKit/537.36": 2\
+\}\
+\
+# Infinite log generation\
+while True:\
+    timestamp_unix = int(time.time())\
+    log_file_path = os.path.join(log_dir, f"log_\{timestamp_unix\}.txt")\
+\
+    ip = fake.ipv4()\
+    timestamp = datetime.now().strftime("%d/%b/%Y:%H:%M:%S -0800")\
+    request_path = pick_weighted_key(REQUESTS)\
+\
+    if '\{\}' in request_path:\
+        if "department" in request_path:\
+            request_path = request_path.format(random.choice(DEPARTMENTS))\
+        else:\
+            request_path = request_path.format(random.randint(1000, 9999))\
+\
+    response_code = pick_weighted_key(RESPONSE_CODES)\
+    response_size = random.randint(200, 5000)\
+    user_agent = pick_weighted_key(USER_AGENTS)\
+\
+    log_entry = f'\{ip\} - - [\{timestamp\}] "GET \{request_path\} HTTP/1.1" \{response_code\} \{response_size\} "-" "\{user_agent\}"\\n'\
+\
+    with open(log_file_path, "w") as f:\
+        f.write(log_entry)\
+\
+    print(f"Log file created: \{log_file_path\}")\
+    time.sleep(5)\
+}

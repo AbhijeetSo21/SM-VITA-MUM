@@ -1,0 +1,170 @@
+`Log on to hive, select your database and create an external table
+
+CREATE EXTERNAL TABLE taxidata_ext
+(vendor_id string, pickup_datetime string,
+dropoff_datetime string, passenger_count int, trip_distance DOUBLE,
+pickup_longitude DOUBLE, pickup_latitude DOUBLE, rate_code int,
+store_and_fwd_flag string, dropoff_longitude DOUBLE, dropoff_latitude
+DOUBLE,
+payment_type string, fare_amount DOUBLE, extra DOUBLE,
+mta_tax DOUBLE, tip_amount DOUBLE, tolls_amount DOUBLE,
+total_amount DOUBLE, trip_time_in_secs int )
+ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' 
+LOCATION '/user/itv001895/taxi'
+TBLPROPERTIES ("skip.header.line.count"="1");
+
+Now from linux terminal
+
+hdfs dfs -put yellow.csv taxi
+
+Now try dropping managed and external table and see what happens to the data
+
+Partitioning
+------------
+create table 'sales'
+
+/user/itv001895/warehouse/retail.db/sales/jan.csv
+/user/itv001895/warehouse/retail.db/sales/feb.csv
+/user/itv001895/warehouse/retail.db/sales/mar.csv
+/user/itv001895/warehouse/retail.db/sales/apr.csv
+/user/itv001895/warehouse/retail.db/sales/may.csv
+/user/itv001895/warehouse/retail.db/sales/jun.csv
+
+select * from sales where month = 'april' groupby state 
+
+I want to partition 'sales' by year and month column
+
+/user/itv001895/warehouse/retail.db/sales/2010/January/jan.csv
+/user/itv001895/warehouse/retail.db/sales/2010/February/feb.csv
+/user/itv001895/warehouse/retail.db/sales/2010/March/mar.csv
+/user/itv001895/warehouse/retail.db/sales/2010/April/apr.csv
+/user/itv001895/warehouse/retail.db/sales/2010/May/may.csv
+/user/itv001895/warehouse/retail.db/sales/2010/June/jun.csv
+/user/itv001895/warehouse/retail.db/sales/2011/January/jan.csv
+/user/itv001895/warehouse/retail.db/sales/2011/February/feb.csv
+/user/itv001895/warehouse/retail.db/sales/2011/March/mar.csv
+/user/itv001895/warehouse/retail.db/sales/2011/April/apr.csv
+/user/itv001895/warehouse/retail.db/sales/2011/May/may.csv
+/user/itv001895/warehouse/retail.db/sales/2011/June/jun.csv
+
+select * from sales where month = 'april' groupby state 
+
+The following query will be a terrible query
+
+select * from table where country = 'India';
+
+So at least mention one partition column
+
+select * from table where year = 2010 and country = 'India';
+
+
+Your office is in BLD-1. It has 100 floors.
+
+Your cabin number is AXJ-234
+
+YOur cabin number is AXJ-234 on 3rd floor
+
+YOur cabin number is AXJ-234 on 3rd floor, second cubicle
+
+There are two type of partitioning
+
+1. Static partitioning
+
+2. Dynamic partitioning
+
+Dynamic
+-------
+Copy user_info3.txt file to gateway
+
+create a folder called users in HDFS
+
+Upload the file from gateway to users folder.
+
+Enable dynamic partitioning
+
+set hive.exec.dynamic.partition=true;
+set hive.exec.dynamic.partition.mode=nonstrict;
+
+create table user2 (first_name string, last_name string,id string) partitioned by (country string, region string)  row format delimited fields terminated by  ',' stored as textfile;
+
+load data inpath '/user/itv001895/users/user_info3.txt' into table user2;
+
+After this, verify warehouse location to see partitions.
+
+Static partitioning
+-------------------
+
+Upload user info1.txt, 2.txt to gateway
+
+Then upload them to hdfs folder users
+
+create table user1 (first_name string, last_name string,  id string) partitioned by (country string, region string)  row format delimited fields terminated by ',' stored as textfile;
+
+load data inpath '/user/itv001895/users/user_info1.txt' into table user1 partition(country
+='India',region='Delhi');
+
+load data inpath '/user/itv001895/users/user_info2.txt' into table user1 partition(country
+='USA',region='California');
+
+Verify partitions in warehouse folder
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

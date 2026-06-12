@@ -1,0 +1,670 @@
+Assignment 2: User Input Arrays
+
+Task:
+
+Take 5 elements as input from the user for two arrays.
+Convert them into NumPy arrays.
+Perform element-wise:
+Addition
+Subtraction
+Multiplication
+Division
+
+Example Input:
+
+Array 1: 2 4 6 8 10  
+Array 2: 1 2 3 4 5
+
+Expected Output:
+
+Addition: [3 6 9 12 15]
+Subtraction: [1 2 3 4 5]
+Multiplication: [2 8 18 32 50]
+Division: [2. 2. 2. 2. 2.]
+
+2)
+Given:
+data = {"x": 4, "y": 9, "z": 16, "w": 25}
+Tasks:
+
+a) Create a dictionary with values greater than 10
+ Expected:
+
+{"z": 16, "w": 25}
+
+b) Create a dictionary with square root of values
+ Expected:
+
+{"x": 2, "y": 3, "z": 4, "w": 5}
+
+c) Find the key having the minimum value
+=	 Expected:
+
+"x"
+
+
+3)  print all prime numbers between 1 to 50
+
+4) 
+Task:
+Write a function check_sign(num) that has an inner function is_positive() which returns True if the number is positive, otherwise False.
+The outer function should print whether the number is positive or negative.
+
+Example Output:
+
+5 is positive  
+-3 is negative
+
+5) 
+
+Task:
+Write a function check_value(num) that has an inner function is_greater() which returns True if the number is greater than 50, otherwise False.
+The outer function should print the result.
+
+Example Output:
+
+60 is greater than 50  
+30 is not greater than 50
+
+6)
+
+Task:
+Write a function check_divisible(num) that has an inner function is_divisible() which returns True if the number is divisible by 5.
+The outer function should print the result.
+
+Example Output:
+
+25 is divisible by 5  
+23 is not divisible by 5
+
+7)
+
+Task:
+Write a function check_length(text) that has an inner function is_long() which returns True if the length of the string is greater than 5.
+The outer function should print the result.
+
+Example Output:
+
+Python is a long string  
+Hi is a short string
+
+8)
+
+Task:
+Write a function check_char(ch) that has an inner function is_vowel() which returns True if the character is a vowel.
+The outer function should print whether it is a vowel or consonant.
+
+Example Output:
+
+a is a vowel  
+b is a consonant
+
+
+9)
+
+Task:
+Given a list of numbers from 1 to 10, create a new list using list comprehension where:
+
+Double the number if it is even
+Triple the number if it is odd
+
+Expected Output:
+
+[3, 4, 9, 8, 15, 12, 21, 16, 27, 20]
+
+10)
+
+Task:
+Given a list:
+
+nums = [-5, -2, 0, 3, 6]
+
+Create a new list using list comprehension where:
+
+Square the number if it is positive
+Convert to positive (absolute value) if it is negative
+Keep 0 as it is
+
+Expected Output:
+
+[5, 2, 0, 9, 36]
+
+11)
+
+Task:
+Given a list of numbers from 1 to 10, create a new list using list comprehension where:
+
+Cube the number if it is divisible by 3
+Otherwise, square the number
+
+Expected Output:
+
+[1, 4, 27, 16, 25, 216, 49, 64, 729, 100]
+
+
+12)
+
+Task:
+
+Create a 2D NumPy array:
+
+[[10, 20, 30],
+ [40, 50, 60],
+ [70, 80, 90]]
+Perform the following:
+
+a) Print the full array
+b) Print the last row
+c) Print the first column
+d) Print the subarray containing first 2 rows and last 2 columns
+
+Expected Output:
+a) Full Array:
+[[10 20 30]
+ [40 50 60]
+ [70 80 90]]
+
+b) Last Row: [70 80 90]
+
+c) First Column: [10 40 70]
+
+d) Subarray:
+[[20 30]
+ [50 60]]
+
+
+13)
+
+Task:
+
+Create a 2D NumPy array:
+
+[[2, 4, 6],
+ [8, 10, 12],
+ [14, 16, 18]]
+Perform the following:
+
+a) Print the full array
+b) Print the second row
+c) Print the third column
+d) Print the subarray containing first 2 rows and first 2 columns
+
+Expected Output:
+a) Full Array:
+[[ 2  4  6]
+ [ 8 10 12]
+ [14 16 18]]
+
+b) Second Row: [ 8 10 12]
+
+c) Third Column: [ 6 12 18]
+
+d) Subarray:
+[[ 2  4]
+ [ 8 10]]
+
+14)
+
+Task:
+
+Create a 2D NumPy array:
+
+[[5, 10, 15],
+ [20, 25, 30],
+ [35, 40, 45]]
+Perform the following:
+
+a) Print the full array
+b) Print the middle element
+c) Print the diagonal elements
+d) Print the last 2 rows
+
+Expected Output:
+a) Full Array:
+[[ 5 10 15]
+ [20 25 30]
+ [35 40 45]]
+
+b) Middle Element: 25
+
+c) Diagonal: [ 5 25 45]
+
+d) Last 2 rows:
+[[20 25 30]
+ [35 40 45]]
+
+
+15)
+
+Task:
+Display the following pattern using single loop only:
+
+0
+01
+010
+0101
+
+16)
+
+Task:
+Display the following pattern using single loop only:
+
+1
+12
+121
+1212
+
+17)
+
+Task:
+Display the following pattern using single loop only:
+
+1
+01
+101
+0101
+
+18)
+
+Given:
+words = ["apple", "bat", "cat"]
+Task:
+
+Create a dictionary comprehension where:
+
+Key = word
+Value = uppercase of the word
+
+Expected Output:
+{"apple": "APPLE", "bat": "BAT", "cat": "CAT"}
+
+19)
+
+Given:
+words = ["python", "java", "c"]
+Task:
+
+Create a dictionary comprehension where:
+
+Key = word
+Value = first character of the word
+
+Expected Output:
+{"python": "p", "java": "j", "c": "c"}
+
+20)
+
+Given:
+words = ["hi", "hello", "world"]
+Task:
+
+Create a dictionary comprehension where:
+
+Key = word
+Value = square of the length of the word
+
+Expected Output:
+{"hi": 4, "hello": 25, "world": 25}
+
+21)
+
+Given:
+words = ["apple", "bat", "cat", "elephant"]
+Task:
+
+Create a dictionary comprehension where:
+
+Include only words with length > 3
+Key = word
+Value = length
+
+Expected Output:
+{"apple": 5, "elephant": 8}
+
+22)
+
+Given:
+words = ["a", "b", "c", "d"]
+Task:
+
+Create a dictionary comprehension where:
+
+Key = word
+Value = index of that word
+
+Expected Output:
+{"a": 0, "b": 1, "c": 2, "d": 3}
+
+23)
+
+Task:
+
+Define a custom exception InvalidMarksError.
+
+Create a function acceptMarks() that takes input from user
+If marks are less than 0 or greater than 100, raise exception
+Otherwise print: "Valid marks"
+
+Call the acceptMarks() function and handle the exception using try-except, and display the message.
+
+24) 
+
+Task:
+
+Define a custom exception WeakPasswordError.
+
+Create a function checkPassword()
+Accept password from user
+If password length is less than 6, raise exception
+Otherwise print: "Password accepted"
+
+Call the checkPassword() function and handle the exception using try-except, and display the message.
+
+25)
+
+Task:
+
+Define a custom exception InsufficientBalanceError.
+
+Create a function withdraw()
+Assume balance = 5000
+Accept withdrawal amount from user
+If amount > balance → raise exception
+Otherwise print: "Withdrawal successful"
+
+Call the withdraw() function and handle the exception using try-except, and display the message.
+
+26)
+
+Task:
+
+Define a custom exception NotEligibleError.
+
+Create a function checkVoting()
+Accept age from user
+If age < 18 → raise exception
+Otherwise print: "You are eligible to vote"
+
+Call the checkVoting() function and handle the exception using try-except, and display the message.
+
+27)
+
+Task:
+
+Define a custom exception NegativeNumberError.
+
+Create a function checkNumber()
+Accept a number from user
+If number is negative → raise exception
+Otherwise print: "Valid number"
+
+Call the checkNumber() function and handle the exception using try-except, and display the message.
+
+28)
+
+generate first 10 Fibonacci numbers.
+	e.g  
+	0  1  1  2  3  5  8  13  21  34
+
+29)
+
+Task:
+
+Create a DataFrame from the following data:
+
+Product   Price   Quantity
+Pen       10      100
+Pencil    5       200
+Eraser    3       150
+Notebook  50      75
+
+Perform the following:
+
+a) Display the full DataFrame
+b) Display the last two rows
+c) Display the column names
+
+Expected Output:
+a) Full DataFrame:
+    Product  Price  Quantity
+0       Pen     10       100
+1    Pencil      5       200
+2    Eraser      3       150
+3  Notebook     50        75
+
+b) Last two rows:
+    Product  Price  Quantity
+2    Eraser      3       150
+3  Notebook     50        75
+
+c) Columns: Index(['Product', 'Price', 'Quantity'], dtype='object')
+
+30)
+
+Task:
+
+Create a DataFrame from the following data:
+
+ID   Name     Marks
+1    Amit     85
+2    Rahul    90
+3    Sneha    78
+4    Neha     88
+
+Perform the following:
+
+a) Display the full DataFrame
+b) Display the first three rows
+c) Display only the Name column
+
+Expected Output:
+b) First three rows:
+   ID   Name  Marks
+0   1   Amit     85
+1   2  Rahul     90
+2   3  Sneha     78
+
+c) Name column:
+0     Amit
+1    Rahul
+2    Sneha
+3     Neha
+
+31)
+
+Task:
+
+Create a DataFrame from the following data:
+
+City        Population
+Mumbai      20000000
+Delhi       18000000
+Chennai     10000000
+Kolkata     14000000
+
+Perform the following:
+
+a) Display the full DataFrame
+b) Display the last row
+c) Display the shape of the DataFrame
+
+Expected Output:
+a)
+City        Population
+Mumbai      20000000
+Delhi       18000000
+Chennai     10000000
+Kolkata     14000000
+
+b) Last row:
+       City  Population
+3   Kolkata    14000000
+
+c) Shape: (4, 2)
+
+32)
+
+Task:
+
+Create a DataFrame from the following data:
+
+Employee   Salary   Department
+John       50000    HR
+Sara       60000    IT
+Mike       55000    Finance
+Anna       70000    IT
+
+Perform the following:
+
+a) Display the full DataFrame
+b) Display the first row
+c) Display only the Salary column
+d) Display the column names
+
+Expected Output
+
+a) Full DataFrame:
+  Employee  Salary Department
+0     John   50000         HR
+1     Sara   60000         IT
+2     Mike   55000    Finance
+3     Anna   70000         IT
+
+b) First row:
+  Employee  Salary Department
+0     John   50000         HR
+
+c) Salary column:
+0    50000
+1    60000
+2    55000
+3    70000
+Name: Salary, dtype: int64
+
+d) Column names:
+Index(['Employee', 'Salary', 'Department'], dtype='object')
+
+33)
+
+Task:
+Write a program to check whether a given number is a Special Number or not.
+	[ special number means sum of factorial of each digit is same as the number  e.g.  145 ]
+
+Example Output:
+
+Input: 145  
+Output: Special Number
+
+Input: 123  
+Output: Not a Special Number
+
+34)
+
+Task:
+Write a program to print all Special Numbers between 1 to 500
+
+35)
+
+Task:
+Write a program to check whether a number is a 3-digit Armstrong number
+[ Armstrong number means  Sum of cubes of its digits = the number itself]
+
+Example Output:
+
+Input: 153  
+Output: Armstrong Number
+
+Input: 123  
+Output: Not an Armstrong Number
+
+36)
+
+Task:
+Write a program to print all 3-digit Armstrong numbers
+
+Expected output:
+
+153, 370, 371, 407
+
+37)
+
+Task:
+
+Given a list:
+
+nums = [10, 15, 20, 25, 30, 35, 40]
+
+ Create a new list where:
+
+If number is divisible by 5, divide it by 5
+Otherwise, multiply it by 2
+
+ Expected Output:
+
+[2, 3, 4, 5, 6, 7, 8]
+
+38)
+
+Task:
+
+Given two sets:
+
+set1 = {1, 2, 3, 4, 5}
+set2 = {4, 5, 6, 7, 8}
+
+ Perform the following:
+a) Find common elements
+b) Find elements present only in set1
+c) Create a set of all unique elements from both sets
+
+ Expected Output:
+
+a) {4, 5}
+b) {1, 2, 3}
+c) {1, 2, 3, 4, 5, 6, 7, 8}
+
+39)
+Task:
+
+Given a string:
+
+text = "python programming"
+
+ Create a new string where:
+
+Vowels are converted to uppercase
+Consonants remain the same
+
+ Expected Output:
+
+"pythOn prOgrAmmIng"
+
+
+40)
+
+Task:
+
+Given a dictionary:
+
+data = {"a": 10, "b": 25, "c": 30, "d": 7}
+
+ Create a new dictionary where:
+
+If value is even, store its square
+If value is odd, store its cube
+
+ Expected Output:
+
+{"a": 100, "b": 15625, "c": 900, "d": 343}
+
+
+41. 
+
+dict = {1 : [1, 2, 3, 45, 9], 2 : 'Abhijeet', 3 : True, 4 : 12}
+
+Check for the list in the dict if there print number of elements in the list 
+
+
+
+
+

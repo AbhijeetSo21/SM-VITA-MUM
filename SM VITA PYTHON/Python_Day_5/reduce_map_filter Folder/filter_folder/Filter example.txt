@@ -1,0 +1,25 @@
+def is_even(num):
+    return num % 2 == 0
+
+def add(num):
+ 	return num+num
+
+
+nums = [2, 4, 6, 7, 8]			# Add 0 in list 
+filtered = filter(is_even, nums)
+
+print(*filtered)		# Unpack
+
+# num+num is always non zero in case of our values so filter will keep all the values
+filtered = filter(add, nums)  # no effect
+
+print(nums)
+print(filtered)
+print(*nums)
+print(*filtered)
+
+
+# Will also work as it will also return non zero or zero i.e. True or False
+nums = [2, 4, 6, 7, 8]
+filtered = filter(add, nums)		
+# Truthi. Falsi

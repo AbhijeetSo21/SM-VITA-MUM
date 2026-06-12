@@ -1,0 +1,13 @@
+import pandas as pd
+import numpy as np
+from plotnine import ggplot, aes, geom_histogram, labs, theme_minimal
+
+df = pd.DataFrame({"Salary": np.random.normal(50000, 12000, 300)})
+
+plot=(
+    ggplot(df, aes(x="Salary"))
+    + geom_histogram(binwidth=5000, fill="orange", color="black")
+    + labs(title="Salary Distribution in Company", x="Salary (₹)", y="Employee Count")
+    + theme_minimal()
+)
+plot.show()

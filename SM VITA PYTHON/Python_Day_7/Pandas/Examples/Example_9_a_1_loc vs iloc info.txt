@@ -1,0 +1,57 @@
+"""
+loc works on the given index of the dataframe rows
+iloc works on the original index (which always starts from the 0) of the dataframe rows
+
+
+loc → Inclusive
+df.loc[0:2]
+
+ Includes 0, 1, and 2
+
+ Because loc is label-based indexing
+ It follows inclusive slicing
+
+iloc → Exclusive
+df.iloc[0:2]
+
+ Includes 0 and 1 only (excludes 2)
+
+ Because iloc is position-based indexing
+ It follows Python slicing rule (end excluded)
+
+"""
+
+
+# extract DataFrame rows as list
+
+from pandas import *
+
+mydata=DataFrame([100,101,102,103,104],index=['a','b','c','d','e'])
+print(mydata)
+print(mydata.loc['a':'c']) # rows from a to c
+print(mydata.loc[['b','e']]) # rows b and e
+print(mydata.iloc[0:3])
+
+
+"""
+One more example
+
+"""
+
+
+
+from pandas import *
+
+mydataframe=DataFrame({"proid":range(1,5),"proname":['soap','perfume','deo','powder']})
+print(mydataframe)
+mylist=mydataframe.loc[(mydataframe.proname=='perfume')].values.tolist()
+print(mylist)
+mylist=mydataframe.loc[(mydataframe.proname!='soap') & (mydataframe.proname!='powder')].values.tolist()
+print(mylist)
+mylist=mydataframe.iloc[:3].values.tolist();
+print(mylist)
+
+# [2:4,:2] means 2 to 3 rows and 0 to 1 columns
+# i.e. 2nd and 3rd row with only column no. 0
+mylist=mydataframe.iloc[2:4,:2].values.tolist();
+print(mylist)

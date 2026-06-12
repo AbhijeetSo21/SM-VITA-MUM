@@ -1,0 +1,29 @@
+What is filter()?
+
+filter() is a function that selects elements from an iterable based on a condition.
+
+map vs filter
+
+map()
+
+Transforms each element
+
+nums = [1, 2, 3]
+
+print(list(map(lambda x: x*2, nums)))
+# [2, 4, 6]
+
+	Number of output elements = same as input
+
+
+
+filter()
+
+Selects elements based on condition
+
+nums = [1, 2, 3, 4]
+
+print(list(filter(lambda x: x % 2 == 0, nums)))
+# [2, 4]
+
+	Output may be fewer elements

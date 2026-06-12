@@ -1,0 +1,24 @@
+import matplotlib.pyplot as plt
+
+# Ages of students
+ages = [12, 13, 13, 14, 15, 15, 16, 16, 16, 17,
+        17, 17, 18, 18, 19, 19, 20, 21, 21, 22]
+
+# Step 1: Count frequency of each age
+age_count = {}
+
+for age in ages:
+    age_count[age] = age_count.get(age, 0) + 1
+
+# Step 2: Prepare data for bar chart
+x = list(age_count.keys())
+y = list(age_count.values())
+
+# Step 3: Plot bar chart
+plt.bar(x, y)
+
+plt.title("Bar Chart of Student Ages")
+plt.xlabel("Age")
+plt.ylabel("Number of Students")
+
+plt.show()

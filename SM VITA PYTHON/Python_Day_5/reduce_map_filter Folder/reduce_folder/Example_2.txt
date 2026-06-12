@@ -1,0 +1,13 @@
+from functools import reduce
+
+
+def findMax(a,b):
+    if(a>b):
+        return a
+    else:
+        return b
+
+myset={100,2000,30,400,50}
+
+result=reduce(findMax,myset)
+print(result)

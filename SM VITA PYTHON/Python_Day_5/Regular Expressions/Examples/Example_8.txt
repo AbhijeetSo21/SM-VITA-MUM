@@ -1,0 +1,19 @@
+# find out index of "python"  in a text
+import re
+
+pattern1="python"
+str1="There is a fun in learning Python. It is easy to code python program. Python makes programmer's life easy"
+
+for result in re.finditer(pattern1,str1,re.IGNORECASE):
+    print(result)
+    mytuple=result.span()
+    print(mytuple)
+
+
+
+<re.Match object; span=(27, 33), match='Python'>
+(27, 33)
+<re.Match object; span=(54, 60), match='python'>
+(54, 60)
+<re.Match object; span=(70, 76), match='Python'>
+(70, 76)

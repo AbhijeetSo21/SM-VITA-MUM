@@ -1,0 +1,14 @@
+import numpy as np
+import pandas as pd
+from plotnine import ggplot, aes, geom_histogram, labs, theme_minimal
+
+df = pd.DataFrame({"Age": np.random.normal(35, 12, 400)})
+
+plot=(
+    ggplot(df, aes(x="Age"))
+    + geom_histogram(binwidth=5, fill="skyblue", color="black")
+    + labs(title="Age Distribution of Population", x="Age", y="Population Count")
+    + theme_minimal()
+)
+plot.show()
+

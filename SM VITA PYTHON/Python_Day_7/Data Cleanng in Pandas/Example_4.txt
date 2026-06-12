@@ -1,0 +1,18 @@
+import pandas as pd
+
+data = {
+    "Name": ["Alice", "Bob", "Alice", "Charlie", None],
+    "Age": [25, -5, 25, None, 30],
+    "Salary": [50000, 60000, 50000, None, 70000],
+    "Department ": ["HR", "IT", "HR", "Finance", "IT"]
+}
+
+df = pd.DataFrame(data)
+print(df)
+
+"""
+Replace the negative data with zero value
+"""
+df['Age'] = df['Age'].apply(lambda x:0 if x<0 else x)
+print("After removing negative values\n")
+print(df)

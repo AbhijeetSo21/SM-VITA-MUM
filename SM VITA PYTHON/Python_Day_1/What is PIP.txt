@@ -1,0 +1,7 @@
+PIP (Preferred Installer Program) is a package manager used to install, update, and remove Python packages. It downloads packages from PyPI (Python Package Index)  and helps manage external libraries.
+
+e.g.
+
+pip install numpy
+
+pip uninstall numpy

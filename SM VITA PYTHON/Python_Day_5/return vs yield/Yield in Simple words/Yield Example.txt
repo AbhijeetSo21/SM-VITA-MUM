@@ -1,0 +1,19 @@
+def simple_gen():
+    print("Step 1")
+    yield 10
+
+    print("Step 2")
+    yield 20
+
+    print("Step 3")
+    yield 30
+
+
+g = simple_gen()
+print(type(g))				# <class 'generator'>
+
+
+print(next(g))				# next(g)  Just call no print
+print(next(g))
+print(next(g))
+print(next(g))      # StopIteration 

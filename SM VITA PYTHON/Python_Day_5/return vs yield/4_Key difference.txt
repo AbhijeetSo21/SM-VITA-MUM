@@ -1,0 +1,13 @@
+Return
+	gives- 	Whole result at once
+	Memory- 	more memory
+	function state - Ends
+	Type returned  - some value or some object
+
+Yield
+	gives-        One value at a time
+	memory -      less memory
+	function state -   pauses/resumes
+	type returned -   Generator 
+
+

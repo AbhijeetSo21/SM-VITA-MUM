@@ -1,0 +1,76 @@
+Assignment 3: Update and Delete Product Details
+Objective: Modify and delete specific records.
+
+Tasks:
+
+Update a product’s price or stock based on its ID.
+
+Delete a product whose ID you take as input.
+	
+	Ask the user for confirmation (Y/N) before deleting.
+
+Confirm with messages like:
+
+"Product updated successfully!"
+
+"Product deleted successfully!"
+
+Handle mysql.connector.Error exceptions properly.
+
+import mysql.connector as m
+
+try:
+    # Connection
+    mydatabase = m.connect(
+        host='localhost',
+        user='root',
+        password='AbHiJeEt@1234',
+        database='shop_db'
+    )
+
+    cursor = mydatabase.cursor()
+
+    # ---------------- UPDATE ----------------
+    print("\n--- UPDATE PRODUCT ---")
+    pid = int(input("Enter Product ID to update: "))
+    
+    price = float(input("Enter new price: "))
+    stock = int(input("Enter new stock: "))
+
+    update_query = "UPDATE product SET price=%s, stock=%s WHERE id=%s"
+    cursor.execute(update_query, (price, stock, pid))
+    
+    if cursor.rowcount > 0:
+        mydatabase.commit()
+        print("Product updated successfully!")
+    else:
+        print("No product found with given ID.")
+
+    # ---------------- DELETE ----------------
+    print("\n--- DELETE PRODUCT ---")
+    pid = int(input("Enter Product ID to delete: "))
+
+    confirm = input("Are you sure you want to delete? (Y/N): ")
+
+    if confirm.lower() == 'y':
+        delete_query = "DELETE FROM product WHERE id=%s"
+        cursor.execute(delete_query, (pid,))
+        
+        if cursor.rowcount > 0:
+            mydatabase.commit()
+            print("Product deleted successfully!")
+        else:
+            print("No product found with given ID.")
+    else:
+        print("Deletion cancelled.")
+
+# ---------------- ERROR HANDLING ----------------
+except m.Error as e:
+    print("Error occurred:", e)
+
+# ---------------- CLEANUP ----------------
+finally:
+    if mydatabase.is_connected():
+        cursor.close()
+        mydatabase.close()
+        print("\nConnection closed.")

@@ -1,0 +1,35 @@
+CREATE TABLE IF NOT EXISTS customer ( cid int, name String, age int, address String,salary int) COMMENT 'Employee details' ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' LINES TERMINATED BY '\n' STORED AS TEXTFILE
+tblproperties ("skip.header.line.count"="1");
+
+load data inpath '/user/cloudera/datasets/CUSTOMERS.csv' into table customer ;
+
+SORT BY
+Hive uses SORT BY to sort the rows based on the given columns per reducer. If there are more than one reducer, then the output per reducer will be sorted, but the order of total output is not guaranteed to be sorted.
+
+If we set the number of reducers to 2, then the query using sort by on ‘salary‘ column will produce the following output:-
+set mapred.reduce.tasks=2;
+select * from customer sort by salary;
+
+ORDER BY
+Order by guarantees the total ordering of the output. Even if there are multiple reducers, the overall order of the output is maintained.
+
+The query using order by on ‘salary‘ column will produce the following output:-
+set mapred.reduce.tasks=2;
+select * from customer order by salary;
+
+DISTRIBUTE BY
+Distribute By is used to distribute the rows to different reducers based on the value(s) of column(s). All rows with the same Distribute By columns will go to the same reducer. This is like partitioning in Map-Reduce, where all the records having same value of partition goes to the same reducer. Distribute By does not guarantee clustering the rows, based on the distributed By columns, in the reducers.
+
+set mapred.reduce.tasks=2;
+select * from customer distribute by cid;
+
+Distribute by with Sort by
+
+If we club Distribute by with Sort by, then we can control the clustering of rows inside each reducer based on the value of some columns.
+set mapred.reduce.tasks=2;
+select * from customer distribute by cid sort by salary;
+
+CLUSTER BY
+Cluster by is same as ‘Distribute by and Sort by’. But Cluster by does the distribution and sorting on same columns. If we want to distribute by some columns and then sort by some other columns, then we should use ‘ distribute by with sort by’ instead of ‘cluster by’. We will see what a query with ‘cluster by id‘ returns.
+set mapred.reduce.tasks=2;
+select * from customer cluster by cid;

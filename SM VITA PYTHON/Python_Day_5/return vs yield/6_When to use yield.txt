@@ -1,0 +1,6 @@
+When to use yield?
+
+✔ Large data
+✔ File reading
+✔ Streaming data
+✔ Memory optimization

@@ -1,0 +1,15 @@
+Python collections
+
+Quick review of immutability and mutability of Python 
+
+collections
+List_folder
+Set_folder
+Tuple_folder
+Dictionary_folder
+String_folder
+Slicing
+Comprehension
+Unpack info
+
+Collections Assignments

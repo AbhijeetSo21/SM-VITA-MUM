@@ -1,0 +1,13 @@
+"""
+Outer brackets are for indexing, inner brackets contain conditions (True/False) to select elements.
+"""
+
+import numpy as np
+
+arr = np.array([5,8,9,11,12,16])
+print(arr)
+print(arr[[True,False,True,False,True,False]])
+
+
+
+

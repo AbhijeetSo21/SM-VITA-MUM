@@ -1,0 +1,37 @@
+import pandas as pd
+
+data = {
+    "Name": ["Alice", "Bob", "Alice", "Charlie", None],
+    "Age": [25, -5, 25, None, 30],
+    "Salary": [50000, 60000, 50000, None, 70000],
+    "Department ": ["HR", "IT", "HR", "Finance", "IT"]
+}
+
+df = pd.DataFrame(data)
+print(df)
+
+"""
+fillna(value) replaces all missing values 
+in a column with the given value
+"""
+"""
+df['Age'].mean() → calculates average age
+fillna(...) → replaces missing ages with that average
+Assign back to column
+"""
+df['Age'] = df['Age'].fillna(df['Age'].mean())
+
+"""
+df['Salary'].mean() → calculates average salary
+fillna(...) → replaces missing salary with that average
+Assign back to column
+"""
+df['Salary'] = df['Salary'].fillna(df['Salary'].mean())
+
+"""
+Missing Name → replaced with "Unknown"
+"""
+df['Name'] = df['Name'].fillna("Unknown")
+
+print("After handling missing values\n")
+print(df)

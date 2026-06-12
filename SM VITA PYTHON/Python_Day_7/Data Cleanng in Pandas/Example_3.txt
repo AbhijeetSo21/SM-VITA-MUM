@@ -1,0 +1,18 @@
+import pandas as pd
+
+data = {
+    "Name": ["Alice", "Bob", "Alice", "Charlie", None],
+    "Age": [25, -5, 25, None, 30],
+    "Salary": [50000, 60000, 50000, None, 70000],
+    "Department ": ["HR", "IT", "HR", "Finance", "IT"]
+}
+
+df = pd.DataFrame(data)
+print(df)
+
+"""
+Remove the data with negative value
+"""
+df = df[df['Age'] > 0]
+print("After removing negative values\n")
+print(df)

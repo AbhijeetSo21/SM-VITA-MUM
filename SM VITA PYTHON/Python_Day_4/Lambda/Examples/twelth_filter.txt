@@ -1,0 +1,32 @@
+"""
+filter() selects only those elements 
+from a sequence for which the condition is True.
+"""
+
+numbers = [1, 2, 3, 4, 5, 6]
+
+result = list(filter(lambda x: x % 2 == 0, numbers))
+
+print(result)
+
+"""
+Imp. observation about the above code what is we replace
+"filter" with "map" ?
+
+
+numbers = [1, 2, 3, 4]
+
+print(list(map(lambda x: x % 2 == 0, numbers)))
+# [False, True, False, True]
+
+print(list(filter(lambda x: x % 2 == 0, numbers)))
+# [2, 4]
+
+map() → Applies the lambda function to all elements and returns the result
+
+filter() → Applies the lambda function to all elements, but keeps only those elements for which the condition is True.
+
+i.e.
+map() transforms data, while filter() selects data.
+
+"""

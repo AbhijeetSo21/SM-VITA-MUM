@@ -1,0 +1,1 @@
+map() is a function in Python that applies a given function to each element of an iterable and returns the transformed values.

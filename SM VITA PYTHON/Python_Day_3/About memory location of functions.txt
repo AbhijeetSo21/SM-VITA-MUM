@@ -1,0 +1,2 @@
+In Python, a function object is created and stored in memory when it is defined.
+But its code executes and local memory is allocated only when the function is called

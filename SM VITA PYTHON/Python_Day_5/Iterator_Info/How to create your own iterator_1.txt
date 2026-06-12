@@ -1,0 +1,21 @@
+class MyNumber:
+    def __iter__(self):
+        print("inside __iter__")
+        self.num=1		# instance member
+        return self		# Returns current invoking object
+    def __next__(self):
+        print("inside __next__")
+        if self.num<=10:
+            temp=self.num
+            self.num+=1
+            return temp
+        else:
+            raise StopIteration
+
+ref1=MyNumber()
+print('After instantiation of MyNumber')
+for i in ref1:
+   print(i)
+print("done")
+
+

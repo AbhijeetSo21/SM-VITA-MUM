@@ -1,0 +1,16 @@
+import mysql.connector as m
+
+try:
+    mydatabase=m.connect(host="localhost",user="root",password="root",database="pythondb1")
+    cursor=mydatabase.cursor()
+
+    query="insert into dept(dname,loc) values(%s,%s)"
+    loc=input("Enter location")
+    dname=input("Enter dname")
+    cursor.execute(query,[dname,loc])
+    mydatabase.commit()
+except Exception as e:
+    print("Error is\t"+e)
+finally:
+    cursor.close()
+    mydatabase.close()

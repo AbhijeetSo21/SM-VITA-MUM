@@ -1,0 +1,16 @@
+# List of strings
+l = ['sat', 'bat', 'cat', 'mat']
+
+# map() can listify the list of strings individually
+test = list(map(list, l))
+print(test)
+
+# what does map(list,l) do ?
+    # map(list,l) returns  ['s','a','t'],['b','a','t'],['c','a','t'],['m','a','t'] these four list separately
+outer list i.e.  list(map(list,l))   stores all these list in one list i.e. it now becomes nested list.
+
+
+for i in list(map(list,l)):
+    for j in i:
+        print(j,end=" ")
+    print()
